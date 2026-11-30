@@ -3,191 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LawChip 律芯 — the law, etched into a chip</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='5' width='22' height='22' rx='3' fill='%23131a2a' stroke='%23e8b04b' stroke-width='2'/%3E%3Cpath d='M11 10v12h10' stroke='%23e8b04b' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>LawChip 律芯 — did the app take too much?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%23f2a93b'/%3E%3Cpath d='M12 10v12h9' stroke='%23181208' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b1020;--panel:#121a2e;--line:#22304f;--ink:#e9eef8;--mute:#93a1bd;--gold:#e8b04b;--ok:#3ecf8e;--bad:#ff5c6c;--warn:#f5a524;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
-a{color:var(--gold)}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0f1730,#0b1020)}
-.brand{display:flex;gap:12px;align-items:center}.brand svg{flex:none}
-.brand h1{margin:0;font:700 22px/1.1 var(--sans);letter-spacing:.02em}.brand h1 span{color:var(--gold)}
-.brand p{margin:2px 0 0;color:var(--mute);font-size:13px}
-.hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{font:600 12px var(--mono);padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
-.pill.on{color:var(--ok);border-color:#1f5f45}.pill.off{color:var(--warn);border-color:#6a4b12}
-button,.btn{font:600 14px var(--sans);background:#1b2540;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer}
-button:hover{border-color:var(--gold)}button.primary{background:var(--gold);color:#1a1405;border-color:var(--gold)}
-button:disabled{opacity:.5;cursor:default}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-nav button{background:transparent}nav button.on{background:#1b2540;border-color:var(--gold);color:var(--gold)}
-main{max-width:1080px;margin:0 auto;padding:22px}
-section{display:none}section.on{display:block}
-.hero{margin:0 0 18px}.hero h2{margin:0 0 6px;font-size:21px}.hero p{margin:0;color:var(--mute);max-width:780px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card h3{margin:0 0 10px;font-size:16px}
-label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}
-input,select,textarea{width:100%;font:15px var(--sans);background:#0c1326;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-textarea{font:12px var(--mono);min-height:110px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.receipt{font:13px var(--mono);background:#f6f1e3;color:#1d1a12;border-radius:10px;padding:14px;position:relative}
-.receipt b{font-weight:700}.receipt .r{display:flex;justify-content:space-between}.receipt hr{border:0;border-top:1px dashed #9b917b}
-.stamp{position:absolute;right:12px;top:10px;font:700 11px var(--mono);color:#8a6b14;border:1px solid #8a6b14;padding:1px 6px;border-radius:4px}
-.verdict{border-radius:12px;padding:16px;margin-top:4px;border:1px solid var(--line)}
-.verdict.ok{background:#0f2a20;border-color:#1f5f45}.verdict.bad{background:#2c1218;border-color:#6d2330}
-.verdict .big{font:800 22px/1.25 var(--sans)}.verdict .sub{color:var(--mute);font-size:13px;margin-top:4px}
-.rules{list-style:none;margin:12px 0 0;padding:0}.rules li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
-.rules .m{font:700 15px var(--mono);width:20px;flex:none}.rules .m.ok{color:var(--ok)}.rules .m.bad{color:var(--bad)}
-.mono{font-family:var(--mono)}.mute{color:var(--mute)}.small{font-size:12px}
-.chain{font:12px var(--mono);color:var(--mute);margin-top:10px;word-break:break-all}
-.chain .ok{color:var(--ok)}.chain .bad{color:var(--bad)}
-.bar{height:10px;background:#0c1326;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0}.bar>i{display:block;height:100%;width:0;background:var(--gold);transition:width .1s}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
-.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}@media(max-width:620px){.kpi{grid-template-columns:repeat(2,1fr)}}
-.kpi div{background:#0c1326;border:1px solid var(--line);border-radius:10px;padding:10px}.kpi b{display:block;font:800 22px var(--sans)}.kpi span{color:var(--mute);font-size:12px}
-.note{border-left:3px solid var(--warn);padding:8px 12px;background:#1d1a10;color:#e8dcc0;font-size:13px;border-radius:0 8px 8px 0;margin:12px 0}
-.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-code,pre{font-family:var(--mono);font-size:12px}pre{white-space:pre-wrap;background:#0c1326;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:300px;overflow:auto}
-footer{max-width:1080px;margin:10px auto 40px;padding:0 22px;color:var(--mute);font-size:12px}
-.chip{display:inline-block;font:600 11px var(--mono);padding:2px 7px;border-radius:5px;background:#1b2540;border:1px solid var(--line);color:var(--gold)}
+:root{--bg:#15130f;--side:#1b1813;--card:#221f19;--card2:#2a261f;--line:#3a3429;--ink:#f4efe6;--mute:#a89f8e;--acc:#f2a93b;--accInk:#181208;--red:#ff6b5b;--green:#57d18b;--sans:"Inter",system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:var(--acc);cursor:pointer}
+.app{display:grid;grid-template-columns:96px 1fr;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0;position:sticky;top:0;height:100vh}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;margin-bottom:12px}
+.nav{all:unset;cursor:pointer;width:80px;padding:10px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute);font-size:12px;text-align:center}
+.nav svg{width:22px;height:22px}.nav:hover{color:var(--ink)}.nav.on{background:#2c2720;color:var(--acc)}
+.lang{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.lang button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--mute);background:#2a251e}
+.lang button.on{background:var(--acc);color:var(--accInk)}
+main{padding:32px 44px 60px;max-width:1120px}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:6px;z-index:9;border-right:0;border-top:1px solid var(--line)}.logo{display:none}.lang{position:fixed;top:10px;right:10px;flex-direction:row;margin:0;z-index:10}.lang button{width:34px;height:34px}.nav{width:auto;flex:1;font-size:10.5px;padding:6px 0}main{padding:18px 16px 96px}}
+.screen{display:none}.screen.on{display:block}
+h1{font:800 34px/1.15 var(--sans);margin:0 0 6px;letter-spacing:-.01em}.lead{color:var(--mute);margin:0 0 22px;font-size:17px}
+h2{font:700 19px var(--sans);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.demo{border:1px solid #5a4523;background:linear-gradient(180deg,#2a2217,#221f19);max-width:620px}
+.tag{display:inline-block;font:700 12px var(--mono);letter-spacing:.08em;background:var(--acc);color:var(--accInk);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.steps{list-style:none;padding:0;margin:12px 0 4px}.steps li{display:flex;gap:12px;align-items:center;padding:7px 0}
+.steps .n{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 13px var(--sans);background:#3a3227;color:var(--acc)}
+.steps .n.done{background:var(--acc);color:var(--accInk)}
+.ticket{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+.ticket .top{display:flex;justify-content:space-between;padding:12px 22px;border-bottom:1px dashed var(--line);font:600 12px var(--mono);letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.ticket .body{padding:20px 22px}
+.hero{font:900 64px/1 var(--sans);letter-spacing:-.02em}.hero.red{color:var(--red)}.hero.green{color:var(--green)}
+.hero small{font:600 18px var(--sans);color:var(--ink);margin-left:8px;letter-spacing:0}
+.sub{font-size:17px;margin-top:10px}.sub b{font-weight:700}
+.split{position:relative;height:38px;border-radius:10px;overflow:hidden;display:flex;margin:18px 0 6px;background:#2f2a22;font:700 13px var(--sans)}
+.split .drv{background:#3c6f53;display:flex;align-items:center;padding-left:12px;white-space:nowrap}
+.split .appcut{background:var(--red);display:flex;align-items:center;justify-content:flex-start;padding-left:10px;color:#2a0c08;white-space:nowrap;overflow:hidden}
+.split .cap{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.seal{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;color:var(--mute)}.seal .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}.seal .dot.wait{background:var(--acc)}.seal .dot.bad{background:var(--red)}
+label{display:block;font-size:14px;color:var(--mute);margin:0 0 6px}
+.field{margin-bottom:14px}
+input,select,textarea{width:100%;font:17px var(--sans);background:#16140f;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
+.money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}.money input{padding-left:42px;font-weight:700}
+details summary{cursor:pointer;color:var(--acc);font-size:14px;margin:4px 0 12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:620px){.row3{grid-template-columns:1fr}}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--sans);border-radius:12px;padding:12px 18px;background:#332d24;color:var(--ink)}
+.btn:hover{background:#3c352a}.btn.primary{background:var(--acc);color:var(--accInk)}.btn.primary:hover{filter:brightness(1.06)}.btn[disabled]{opacity:.45;pointer-events:none}
+.actions{display:grid;gap:12px}
+.action{display:flex;gap:14px;align-items:flex-start;background:var(--card2);border-radius:14px;padding:14px 16px}
+.action .ic{width:34px;height:34px;flex:none;border-radius:10px;background:#3a3227;display:grid;place-items:center;color:var(--acc);font-weight:800}
+.action b{display:block;margin-bottom:2px}.action p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.copybox{font:14px/1.45 var(--sans);background:#16140f;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.check:first-child{border-top:0}
+.check i{font-style:normal;font-weight:800;width:20px}.check i.ok{color:var(--green)}.check i.bad{color:var(--red)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}@media(max-width:760px){.kpi{grid-template-columns:1fr 1fr}}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.kpi b{display:block;font:800 30px var(--sans)}.kpi span{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}.pill.red{background:#3d1a16;color:var(--red)}.pill.green{background:#163323;color:var(--green)}.pill.grey{background:#2f2a22;color:var(--mute)}
+.bar{height:8px;background:#16140f;border-radius:99px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.flow b{display:block;color:var(--acc);font-size:28px}
+pre{font:12.5px/1.5 var(--mono);background:#16140f;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;max-height:280px;overflow:auto}
+.small{font-size:13px}.mute{color:var(--mute)}.mono{font-family:var(--mono)}
+@media(max-width:620px){h1{font-size:26px}.lead{font-size:15px}.hero{font-size:46px}.hero small{display:block;margin:8px 0 0;font-size:16px}.ticket .top{flex-wrap:wrap;gap:4px}.split{font-size:12px}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;margin-top:12px}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3" fill="#131a2a" stroke="#e8b04b" stroke-width="1.6"/><g stroke="#e8b04b" stroke-width="1.4"><path d="M9 2v3M16 2v3M23 2v3M9 27v3M16 27v3M23 27v3M2 9h3M2 16h3M2 23h3M27 9h3M27 16h3M27 23h3"/></g><path d="M11 10v12h10" stroke="#e8b04b" stroke-width="2.6" fill="none"/></svg>
-    <div><h1>Law<span>Chip</span> 律芯</h1><p data-i18n="tagline">The law, etched into a chip. Check any ride-hailing trip against it.</p></div>
-  </div>
-  <div class="hdr-r">
-    <span id="net" class="pill off">offline demo</span>
-    <button id="lang" title="中文 / English">中文</button>
-  </div>
-</header>
-<nav id="tabs">
-  <button data-tab="driver" class="on" data-i18n="tab_driver">Cek Potongan — check my trip</button>
-  <button data-tab="receipts" data-i18n="tab_receipts">Cross receipts</button>
-  <button data-tab="prove" data-i18n="tab_prove">Prove a formula</button>
-  <button data-tab="assoc" data-i18n="tab_assoc">Association</button>
-  <button data-tab="hood" data-i18n="tab_hood">Under the hood</button>
-</nav>
-<main>
-
-<!-- ======================= DRIVER ======================= -->
-<section id="driver" class="on">
-  <div class="hero"><h2 data-i18n="d_title">Did the app take more than the law allows?</h2>
-  <p data-i18n="d_intro">Since 1 July 2026, an Indonesian ride-hailing app may take at most 8 % of a two-wheel trip fare, and the fare must stay inside the per-km band of its zone. This page checks one trip against that rule, etched into a TapeOut circuit on X Layer. Your numbers stay in this page.</p></div>
-  <div class="grid">
-    <div class="card">
-      <h3 data-i18n="d_trip">Your trip</h3>
-      <div id="paxBadge" class="note" style="display:none"></div>
-      <div class="row2">
-        <div><label data-i18n="f_date">Trip date</label><input id="d_date" type="date" value="2026-11-30"></div>
-        <div><label data-i18n="f_zone">Zone (KP 564/2022)</label><select id="d_zone"></select></div>
-      </div>
-      <div class="row2">
-        <div><label data-i18n="f_km">Distance (km)</label><input id="d_km" type="number" step="0.1" min="0" value="12"></div>
-        <div><label data-i18n="f_fare">Trip fare — tarif perjalanan (Rp)</label><input id="d_fare" type="number" step="100" min="0" value="32000"></div>
-      </div>
-      <div class="row2">
-        <div><label data-i18n="f_total">Passenger paid in total (Rp)</label><input id="d_total" type="number" step="100" min="0" value="34500"></div>
-        <div><label data-i18n="f_payout">You received — pendapatan (Rp)</label><input id="d_payout" type="number" step="100" min="0" value="25600"></div>
-      </div>
-      <div class="flex" style="margin-top:12px">
-        <button class="primary" id="d_check" data-i18n="b_check">Check against the law</button>
-        <label class="small mute" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="d_localonly" style="width:auto"> <span data-i18n="f_localonly">local only (do not ask the X Layer processor)</span></label>
-      </div>
-    </div>
-    <div>
-      <div class="receipt" id="d_receipt"></div>
-      <div id="d_out" style="margin-top:14px"></div>
-    </div>
-  </div>
-  <div class="card" id="d_reportCard" style="margin-top:16px;display:none">
-    <h3 data-i18n="d_report">Report this trip to your association</h3>
-    <p class="mute small" data-i18n="d_report_p">Signed with a key created in this browser. Nothing is sent unless you press a button. The association re-checks every report against the same circuit.</p>
-    <div class="flex"><button id="d_sign" class="primary" data-i18n="b_sign">Sign report</button><button id="d_dl" disabled data-i18n="b_download">Download report</button><button id="d_relay" disabled data-i18n="b_relay">Send via TapeRelay (no gas)</button></div>
-    <pre id="d_reportJson" style="display:none"></pre>
-  </div>
-</section>
-
-<!-- ======================= RECEIPTS ======================= -->
-<section id="receipts">
-  <div class="hero"><h2 data-i18n="r_title">Two people, two halves of the proof</h2>
-  <p data-i18n="r_intro">The passenger knows the fare. The driver knows the payout. Neither depends on the platform. The passenger signs their half here and sends the link to the driver; the driver adds the payout and checks. The trip data travels in the part of the link after "#", which browsers never send to any server.</p></div>
-  <div class="grid">
-    <div class="card">
-      <h3 data-i18n="r_pax">I was the passenger</h3>
-      <div class="row2"><div><label data-i18n="f_date">Trip date</label><input id="r_date" type="date" value="2026-11-30"></div><div><label data-i18n="f_zone">Zone (KP 564/2022)</label><select id="r_zone"></select></div></div>
-      <div class="row2"><div><label data-i18n="f_km">Distance (km)</label><input id="r_km" type="number" step="0.1" value="12"></div><div><label data-i18n="f_fare">Trip fare — tarif perjalanan (Rp)</label><input id="r_fare" type="number" step="100" value="32000"></div></div>
-      <label data-i18n="f_total">Passenger paid in total (Rp)</label><input id="r_total" type="number" step="100" value="34500">
-      <div class="flex" style="margin-top:12px"><button class="primary" id="r_sign" data-i18n="b_paxsign">Sign my receipt</button></div>
-      <label data-i18n="r_link">Link for the driver</label><textarea id="r_link" readonly></textarea>
-      <div class="flex"><button id="r_copy" data-i18n="b_copy">Copy link</button><button id="r_open" data-i18n="b_open">Open as the driver</button></div>
-    </div>
-    <div class="card"><h3 data-i18n="r_why">Why it holds</h3>
-      <ul class="small mute">
-        <li data-i18n="r_w1">The passenger's key signs date, zone, distance, fare and total.</li>
-        <li data-i18n="r_w2">The driver's key signs the same trip plus the payout.</li>
-        <li data-i18n="r_w3">A report with both signatures comes from two parties with opposite interests: a much stronger piece of evidence than a screenshot.</li>
-        <li data-i18n="r_w4">The circuit checks the rule. It does not prove the numbers: people do, with their signatures.</li>
-      </ul></div>
-  </div>
-</section>
-
-<!-- ======================= PROVE ======================= -->
-<section id="prove">
-  <div class="hero"><h2 data-i18n="p_title">Prove that a pay formula obeys the law — on every possible trip</h2>
-  <p data-i18n="p_intro">A platform publishes its pay formula as a TapeOut circuit. LawChip plugs it into the law circuit and runs every possible trip through both: every distance from 0 to 51.1 km, every zone, every surge level, every time slot, every payment and promo option. Not a sample: all 524,288 trips.</p></div>
-  <div class="grid">
-    <div class="card">
-      <h3 data-i18n="p_pick">Formula</h3>
-      <select id="p_formula"></select>
-      <p class="small mute" id="p_decl"></p>
-      <div class="flex"><button class="primary" id="p_run" data-i18n="b_prove">Prove it</button></div>
-      <div class="bar"><i id="p_bar"></i></div>
-      <p class="small mute" data-i18n="p_domain">Domain: distance 0–51.1 km (0.1 km), zones I–III, surge ×1.0–×1.875 (8 levels), 4 time slots, cash/app, 4 promo codes = 393,216 valid trips (zone code 0 is an invalid input and always fails).</p>
-    </div>
-    <div id="p_out"></div>
-  </div>
-</section>
-
-<!-- ======================= ASSOCIATION ======================= -->
-<section id="assoc">
-  <div class="hero"><h2 data-i18n="a_title">Association desk</h2>
-  <p data-i18n="a_intro">Import the reports your members send. Each one is re-checked: both signatures, then the trip against the rule in force on its date, with the same circuit. Only re-checked reports are counted.</p></div>
-  <div class="card">
-    <div class="flex"><input type="file" id="a_file" multiple accept="application/json" style="width:auto"><button id="a_demo" data-i18n="b_demo">Load 24 demo reports</button><button id="a_csv" disabled data-i18n="b_csv">Export CSV</button></div>
-    <label data-i18n="a_paste">…or paste report JSON (one per line)</label><textarea id="a_paste"></textarea>
-    <div class="flex"><button class="primary" id="a_check" data-i18n="b_recheck">Re-check and add</button></div>
-    <div class="kpi" id="a_kpi"></div>
-    <div style="overflow:auto"><table id="a_table"></table></div>
-  </div>
-</section>
-
-<!-- ======================= HOOD ======================= -->
-<section id="hood">
-  <div class="hero"><h2 data-i18n="h_title">Under the hood</h2>
-  <p data-i18n="h_intro">Every rule is a TapeOut circuit: NAND gates and latches, stored on X Layer, evaluated by anyone for free with a read-only call, and simulated bit for bit in this page. Versions of a law are recorded in an append-only RuleBook: a trip is judged by the version in force on its date.</p></div>
-  <div class="grid">
-    <div class="card"><h3 data-i18n="h_circuits">Circuits</h3><table id="h_table"></table><div class="chain" id="h_chain"></div></div>
-    <div class="card"><h3 data-i18n="h_law">The law file (version 1)</h3><pre id="h_law"></pre></div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <h3 data-i18n="h_mw">A rule with memory: earnings ≥ minimum wage over a week</h3>
-    <p class="small mute" data-i18n="h_mw_p">The kind of rule China's 2021 guidelines set for delivery riders. The circuit keeps running totals in latches and decides when the week closes. Example wage: Rp 520 per active minute (an example, not a legal value).</p>
-    <div class="flex"><button id="h_mwrun" data-i18n="b_replay">Replay a week</button></div>
-    <div style="overflow:auto"><table id="h_mw"></table></div>
-  </div>
-  <div class="note" data-i18n="h_honest">Honest limits: the platform "RideCo" is fictional; rule figures come from press reports of Perpres 27/2026 and KP 564/2022 and must be confirmed against the official texts; a confirmation by the X Layer processor is an eth_call that shows the trip numbers to that RPC node (use "local only" to avoid it); TapeOut processors are beacon proxies and the factory is not sealed yet (TAP-02 §Security).</div>
-</section>
-</main>
-<footer><span data-i18n="foot">LawChip — X Layer TapeOut Accelerate. Demo data only. Not legal advice.</span> <span id="foot_ver" class="mono"></span></footer>
-
+<div class="app">
+<aside>
+  <div class="logo"><svg width="24" height="24" viewBox="0 0 32 32"><path d="M11 7v18h12" stroke="#181208" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
+  <button class="nav on" data-go="driver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h4l3-7h4l1 7M13 10l-2-3H8"/></svg><span data-t="nav_driver">Driver</span></button>
+  <button class="nav" data-go="passenger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-t="nav_pax">Passenger</span></button>
+  <button class="nav" data-go="assoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15 20c0-2.5 1.5-4.5 4-4.5"/></svg><span data-t="nav_assoc">Association</span></button>
+  <button class="nav" data-go="platforms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span data-t="nav_platforms">Platforms</span></button>
+  <button class="nav" data-go="how"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-t="nav_how">How it works</span></button>
+  <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="zh">中</button></div>
+</aside>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
 <script>
 /*__ENGINE__*/
 const DATA = /*__DATA__*/null;
 const CONFIG = /*__CONFIG__*/null;
+/*__CORE__*/
 /*__APP__*/
 </script>
 </body>

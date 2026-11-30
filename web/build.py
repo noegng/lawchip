@@ -24,7 +24,8 @@ def main():
     src = os.path.join(ROOT, "web", "src")
     html = open(os.path.join(src, "app.html")).read()
     engine = re.sub(r"^export ", "", open(os.path.join(src, "engine.js")).read(), flags=re.M)
-    app = open(os.path.join(src, "app.js")).read()
+    core = open(os.path.join(src, "core.js")).read()
+    app = open(os.path.join(src, "ui.js")).read()
     circuits = json.load(open(os.path.join(ROOT, "build", "circuits.json")))
     data = {k: {f: v for f, v in c.items() if f in KEEP} for k, c in circuits.items()}
     config = None
@@ -37,6 +38,7 @@ def main():
     out = (html.replace("/*__ENGINE__*/", engine)
                .replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
                .replace("/*__CONFIG__*/null", json.dumps(config, separators=(",", ":")) if config else "null")
+               .replace("/*__CORE__*/", core)
                .replace("/*__APP__*/", app))
     assert not re.search(r"(src|href)=\"https?://", out), "external resource found"
     for banned in ("Gojek", "GoTo", "Grab ", "Maxim", "inDrive", "Uber"):
