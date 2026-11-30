@@ -1,0 +1,14 @@
+# LawChip rule file. One file = one version. Changing any number means a NEW version, never an edit.
+law          ID-2W-CUT
+version      1
+jurisdiction ID
+effective    2026-07-01
+title        Indonesia, two-wheel ride-hailing: platform cut cap and per-km fare band
+source       Perpres 27/2026 (biaya platform paling banyak 8 %) ; KP 564/2022 (tarif ojol per zona). Press sources, official text to be confirmed.
+# Units: T, P, G in Rp 100 ; D in 0.1 km ; Z = 1 (Zone I), 2 (Zone II), 3 (Zone III), 0 = invalid
+cut_max_pct  8
+#     zone  rmin/km  rmax/km  min_low  min_high   (Rp)
+zone  1     1850     2300     9250     11500
+zone  2     2600     2700     13000    13500
+zone  3     2100     2600     10500    13000
+passenger_fee off

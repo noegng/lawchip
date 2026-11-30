@@ -1,0 +1,6 @@
+__pycache__/
+contracts/cache/
+contracts/out/
+.env
+*.keystore
+build/fork/
