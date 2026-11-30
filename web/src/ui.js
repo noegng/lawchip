@@ -161,7 +161,7 @@ function verdictHTML() {
   const bad = !v.out.r1_cut, drv = Math.max(0, Math.min(100, 100 - v.keptPct));
   const band = v.out.r2_floor && v.out.r3_ceiling;
   const seal = { ok: ["", t("seal_ok")], wait: ["wait", t("seal_wait")], bad: ["bad", t("seal_bad")], off: ["", t("seal_off")], local: ["wait", t("seal_local")] }[S.chain];
-  return `<div class="verdict">${ref}${bad ? stamp(true, t("st_bad"), t("st_bad2")) : v.out.ok ? stamp(false, t("st_ok"), t("st_ok2")) : ""}
+  return `<div class="verdict">${ref}
     ${bad ? `<div class="amount red">${rp(v.excess)}</div><div class="amount-cap">${t("over")}</div>` : `<div class="amount green">${t("legal")}</div><div class="amount-cap">${t("legal_cap", { p: pct(v.keptPct) })}</div>`}
     <p class="say">${t(bad ? "say_bad" : "say_ok", { p: pct(v.keptPct), a: rp(v.kept), b: rp(v.allowed) })}</p>
     <div class="share"><div class="drv" style="width:${drv}%">${t("drv", { p: pct(drv) })}</div><div class="cut" style="width:${100 - drv}%">${t("cut", { p: pct(v.keptPct) })}</div><div class="cap"></div></div><div class="share-lg">${t("capl")}</div>
@@ -332,11 +332,11 @@ function platHTML() {
     if (r.violations) {
       const ex = r.examples.map((x) => { const u = unpackFields(DATA.rideco1.layout.inputs, bitsOf(x, 19)), o = unpackFields(DATA[S.formula].layout.outputs, step(NL[S.formula], bitsOf(x, 19)).out);
         return `<div class="art"><span class="n">CASE</span><span class="m bad">✕</span><span>${t("au_ex", { km: (u.D / 10).toFixed(1), z: L("zones")[u.Z], slot: L("slots")[u.H], p: pct(((o.T - o.G) / o.T) * 100) })}</span></div>`; }).join("");
-      rep = `<div class="audit">${head}${stamp(true, t("st_nc"), t("st_nc2"))}<div class="amount red">${nf(r.violations)}</div><div class="amount-cap">${t("au_bad")}</div><p class="say">${t("au_bads", { n, ms: pr.ms })}</p>
+      rep = `<div class="audit">${head}<div class="amount red">${nf(r.violations)}</div><div class="amount-cap">${t("au_bad")}</div><p class="say">${t("au_bads", { n, ms: pr.ms })}</p>
         <h3 style="margin-top:24px">${t("au_find")}</h3><p class="say" style="margin-top:0">${t("au_findp")}</p><div class="articles">${ex}</div>
         ${ONLINE && CONFIG.ids?.[S.formula] ? `<div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" id="au_conf">${t("au_conf")}</button><span id="au_out" class="small"></span></div>` : ""}</div>`;
     } else {
-      rep = `<div class="audit">${head}${stamp(false, t("st_c"), t("st_c2"))}<div class="amount green" style="font-size:clamp(36px,5vw,54px);max-width:70%">${t("au_ok")}</div><p class="say">${t("au_oks", { n, ms: pr.ms })}</p><div class="badge">${SEAL_SVG}<span class="say" style="margin:0">${t("au_badge")}</span></div></div>`;
+      rep = `<div class="audit">${head}<div class="amount green">${t("au_ok")}</div><p class="say">${t("au_oks", { n, ms: pr.ms })}</p><div class="sealed"><span class="led"></span><span>${t("au_badge")}</span></div></div>`;
     }
   }
   return `<p class="kicker">${t("k_plat")}</p><h2 class="title">${t("pl_title")}</h2><p class="lead">${t("pl_lead")}</p>
