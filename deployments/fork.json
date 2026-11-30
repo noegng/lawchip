@@ -1,0 +1,123 @@
+{
+ "network": "fork",
+ "chainId": 196,
+ "rpc": "http://127.0.0.1:8547",
+ "processor": "0x2e9cf41782e094eb954f59cb0f3713c5f5fdf611",
+ "processorNumber": 463,
+ "transistors": "0xE43A1bfC8fF8fb3BFE2E11cae5036C38aef2e4bf",
+ "ids": {
+  "law": 1,
+  "rideco1": 2,
+  "rideco2": 3,
+  "minwage": 4
+ },
+ "rulebook": "0x37874100bb18e111a38796e517136e1f43bba628",
+ "formulas": {
+  "rideco1": {
+   "declarer": "0x00000000000000000000000000000000000A11CE",
+   "label": "RideCo v1 (fictional)"
+  },
+  "rideco2": {
+   "declarer": "0x00000000000000000000000000000000000A11CE",
+   "label": "RideCo v2 (fictional)"
+  }
+ },
+ "author": "0x00000000000000000000000000000000000A11CE",
+ "checks": {
+  "vectors_checked": 107
+ },
+ "ledger": [
+  {
+   "tx": "approve BEM -> factory",
+   "hash": "0x9d1318008cdae8f5b43697424f5533cbbb05abe596b568ef68e9a0f30dad70ce",
+   "value_wei": 0,
+   "gas": 46393,
+   "okb_at_mainnet_gas_price": 9.27860046393e-07
+  },
+  {
+   "tx": "createCPU LawChip",
+   "hash": "0x39429de1bd4272eec9cc8082c9424eb1df9cf787d9ce609b1ccf83d159ed693f",
+   "value_wei": 0,
+   "gas": 736113,
+   "okb_at_mainnet_gas_price": 1.4722260736113e-05
+  },
+  {
+   "tx": "approve BEM -> transistors",
+   "hash": "0x88d0b7db1ff476fd7dcd3e1e33407f4f8e707d7b5b7251409ddf6d30e7215db0",
+   "value_wei": 0,
+   "gas": 46393,
+   "okb_at_mainnet_gas_price": 9.27860046393e-07
+  },
+  {
+   "tx": "mint 6989 NAND",
+   "hash": "0x6ca33f2ba01c47ac0947f651bd64ddaa85c2851d030ed7e027c087cd5bd50ff6",
+   "value_wei": 0,
+   "gas": 176211,
+   "okb_at_mainnet_gas_price": 3.524220176211e-06
+  },
+  {
+   "tx": "mint 34 LATCH",
+   "hash": "0x35175f7536f3bb04963b9c11619b94df4cfa76ed400abcdba9289a2f128a16cd",
+   "value_wei": 0,
+   "gas": 105034,
+   "okb_at_mainnet_gas_price": 2.100680105034e-06
+  },
+  {
+   "tx": "tapeout law (2017 gates)",
+   "hash": "0x1a1dc84ad8e8a81a333ad572be69a56fb1bd76ccfc04e185f509a6bd5ef152ae",
+   "value_wei": 1300000000000000,
+   "gas": 5994765,
+   "okb_at_mainnet_gas_price": 0.001419895305994765
+  },
+  {
+   "tx": "tapeout rideco1 (2237 gates)",
+   "hash": "0xaee51c7ac5617c81b9e9de936f973d762738dfefb0e8348b41d8af707d280a4e",
+   "value_wei": 1300000000000000,
+   "gas": 6590770,
+   "okb_at_mainnet_gas_price": 0.00143181540659077
+  },
+  {
+   "tx": "tapeout rideco2 (1910 gates)",
+   "hash": "0x6892495a63f29d803584a498ecd4ece7ae652ddb21f961d765121f189f173b71",
+   "value_wei": 1300000000000000,
+   "gas": 5655125,
+   "okb_at_mainnet_gas_price": 0.001413102505655125
+  },
+  {
+   "tx": "tapeout minwage (859 gates)",
+   "hash": "0xba8c53da257df19e3b4aeab49b929266363dd6c80b29e05516f90d53e48acb76",
+   "value_wei": 1300000000000000,
+   "gas": 2619361,
+   "okb_at_mainnet_gas_price": 0.001352387222619361
+  },
+  {
+   "tx": "deploy RuleBook",
+   "hash": "0x5f44e7f613a2642431e6e4119233feb376105164ec2582a60c8e386690e2660a",
+   "value_wei": 0,
+   "gas": 986098,
+   "okb_at_mainnet_gas_price": 1.9721960986098e-05
+  },
+  {
+   "tx": "publishRule ID/2W-CUT v1",
+   "hash": "0xa674736a290138f40bea09034791a218d8b39d8b8cc4589077145743638d4495",
+   "value_wei": 0,
+   "gas": 414600,
+   "okb_at_mainnet_gas_price": 8.2920004146e-06
+  },
+  {
+   "tx": "declareFormula RideCo v1 (fictional)",
+   "hash": "0xd678721684320211be35bc9d0ea00a06b809e19fd75110f00e9d80914c155502",
+   "value_wei": 0,
+   "gas": 350500,
+   "okb_at_mainnet_gas_price": 7.0100003505e-06
+  },
+  {
+   "tx": "declareFormula RideCo v2 (fictional)",
+   "hash": "0x684cd5c69129e601aa96b66fea235acc38bb0d16ad30b438c87e794e6d815829",
+   "value_wei": 0,
+   "gas": 319424,
+   "okb_at_mainnet_gas_price": 6.388480319424e-06
+  }
+ ],
+ "total_okb_at_mainnet_gas_price": 0.005680815764040787
+}
