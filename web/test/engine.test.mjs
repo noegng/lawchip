@@ -39,4 +39,6 @@ assert.equal(p1.total, 524288);
 assert.equal(v1valid, 59712);
 assert.equal(v2valid, 0);
 assert.equal(p2.violations, 131072); // zone 0 (invalid) is always rejected: 2^17 inputs
+const q1 = prove(law, r1, { validZonesOnly: true }), q2 = prove(law, r2, { validZonesOnly: true });
+assert.equal(q1.violations, 59712); assert.equal(q2.violations, 0); assert.equal(q1.valid, 393216);
 console.log(JSON.stringify({ ok: true, v1valid, v2valid, ms_v1: Math.round(t1), ms_v2: Math.round(t2) }));
