@@ -181,6 +181,7 @@ function paint2() {
       if (demo) { S.mode = "drv"; toast(t("signed_pax")); paint2(); return; }
       S.paxLink = location.origin + location.pathname + "#r=" + b64u(new TextEncoder().encode(JSON.stringify(S.paxPart))); paint2();
     };
+    steppers($("c2"));
     if ($("p_copy")) $("p_copy").onclick = () => { navigator.clipboard?.writeText(S.paxLink); toast(t("copied")); };
     return;
   }
@@ -284,6 +285,18 @@ function paintDots() {
   for (let i = 0; i < 5; i++) { const el = $("s" + i); if (el && el.offsetTop <= y) cur = i; }
   document.querySelectorAll(".step-dot").forEach((d, i) => { d.classList.toggle("on", i === cur); d.classList.toggle("done", i !== cur && S.done.has(i)); });
 }
+function steppers(root) {
+  root.querySelectorAll('input[type="number"]:not([data-st])').forEach((inp) => {
+    inp.dataset.st = 1; const by = inp.id.endsWith("km") ? 0.5 : 500, wrap = document.createElement("div"); wrap.className = "stepper";
+    inp.parentNode.insertBefore(wrap, inp);
+    const mk = (sign, label) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-label", (sign > 0 ? "+" : "−") + by);
+      let rep = null, tm = null; const bump = () => { const v = Math.max(0, Math.round((+inp.value + sign * by) * 10) / 10); inp.value = v; inp.dispatchEvent(new Event("input")); };
+      const stop = () => { clearTimeout(tm); clearInterval(rep); };
+      b.addEventListener("pointerdown", (e) => { e.preventDefault(); bump(); tm = setTimeout(() => (rep = setInterval(bump, 80)), 400); });
+      ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, stop)); return b; };
+    wrap.append(mk(-1, "−"), inp, mk(1, "+"));
+  });
+}
 function render() {
   $("app").innerHTML = page();
   document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
@@ -295,7 +308,7 @@ function render() {
   document.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => audit(b.dataset.f)));
   if ($("f_chain")) $("f_chain").onchange = () => { S.local = !$("f_chain").checked; scheduleChain(); paint1(); };
   $("bmw").onclick = replayWeek;
-  scheduleChain(); paint1(); paint2(); paint3(); paint4(); paintDots();
+  scheduleChain(); paint1(); paint2(); paint3(); paint4(); paintDots(); steppers(document);
 }
 window.addEventListener("scroll", paintDots, { passive: true });
 (async () => {
