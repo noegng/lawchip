@@ -117,7 +117,7 @@ function page() {
   ${chap(0, t("s1t"), t("s1w"), `<div class="cols"><div id="rc"></div><div class="card" id="vd"></div></div>${own}`)}
   ${chap(1, t("s2t"), t("s2w"), `<div class="card" id="c2"></div>`)}
   ${chap(2, t("s3t"), t("s3w"), `<div id="c3"></div>`)}
-  ${chap(3, t("s4t"), t("s4w"), `<div class="choice"><button class="btn" data-f="rideco1">${t("v1")}</button><button class="btn ghost" data-f="rideco2">${t("v2")}</button></div><div class="meter"><i id="bar4"></i></div><div id="c4"></div><p class="note">${t("fict")}</p>`)}
+  ${chap(3, t("s4t"), t("s4w"), `<div class="choice"><button class="btn ${S.proof.k === "rideco1" ? "" : "ghost"}" data-f="rideco1">${t("v1")}</button><button class="btn ${S.proof.k === "rideco2" ? "" : "ghost"}" data-f="rideco2">${t("v2")}</button></div><div class="meter"><i id="bar4"></i></div><div id="c4"></div><p class="note">${t("fict")}</p>`)}
   ${chap(4, t("s5t"), t("s5w"), `<div class="plates">${[1, 2, 3, 4].map((i) => `<div class="plate"><div class="no">${i}</div><b>${t("p" + i)}</b><p>${t("p" + i + "p")}</p></div>`).join("")}</div>
     <div class="chip"><canvas id="cv"></canvas><div><p>${t("chip")}</p><small>${t("chipl")}${ONLINE ? ` · X Layer processor #${CONFIG.processorNumber} · circuit #${CONFIG.ids.law}` : ""}</small></div></div>
     <details class="own"><summary>${t("lawfile")}</summary><pre class="law">${LAWD.lawText.replace(/</g, "&lt;")}</pre></details><p class="note">${t("limits")}</p>`, true)}
