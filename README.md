@@ -74,7 +74,7 @@ Run everything: `scripts/test.sh`.
 ## Honest limits
 - **The circuit checks the rule, not the numbers.** The numbers are vouched for by the people who sign them; the passenger and driver signatures are what make a report strong.
 - **The rule figures come from press reports** of Perpres 27/2026 and KP 564/2022. The official texts must be checked, and whether the 8 % applies to passenger-side fees is contested. That clause (R5) is left to a later version, which is exactly what versioning is for.
-- **A processor confirmation is an `eth_call`**, which shows the trip numbers to the RPC node. Untick "Confirm on X Layer" to keep everything in the page.
+- **A processor confirmation is an `eth_call`**, which shows the trip numbers to the RPC node. The page only asks the processor when you press "Confirm on X Layer".
 - **TapeOut processors are beacon proxies, and the factory is not sealed yet** (TAP-02, Security).
 - **Reports are signed files for now.** Sending them over TapeRelay (gasless messaging) needs secp256k1, EIP-712 and sealed boxes in the browser; it is the next step.
 - **RideCo is fictional.** No real platform, logo or data is used.
