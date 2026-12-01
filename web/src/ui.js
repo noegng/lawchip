@@ -146,7 +146,7 @@ function paint1() {
 }
 function paint2() {
   const tr = S.trip;
-  if (!S.sig) $("c2").innerHTML = `<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="b2">${t("s2b")}</button><button class="btn ghost" id="b2l">${t("s2link")}</button></div>`;
+  if (!S.sig) $("c2").innerHTML = `<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="b2">${t("s2b")}</button><button class="btn" id="b2l">${t("s2link")}</button></div>`;
   else $("c2").innerHTML = `<div class="fade"><div class="sig"><div class="who">🧑</div><div><b>${t("s2pax")}</b> — ${t("s2p1", { date: tr.date, z: L("zones")[tr.Z], km: (+tr.km).toFixed(1), fare: rp(tr.fare) })}<div class="k">key ${short(S.sig.report.pax.pub)}</div></div><span class="ok">✓ ${t("s2sig")}</span></div>
     <div class="sig"><div class="who">🏍️</div><div><b>${t("s2drv")}</b> — ${t("s2p2", { got: rp(tr.got) })}<div class="k">key ${short(S.sig.report.driver.pub)}</div></div><span class="ok">✓ ${t("s2sig")}</span></div>
     <p class="say" style="margin-top:14px">${t("s2rep")}</p><div style="margin-top:14px"><button class="btn ghost" id="b2d">${t("s2dl")}</button></div></div>`;
