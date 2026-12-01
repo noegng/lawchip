@@ -1,36 +1,38 @@
 # LawChip 律芯 — the law, etched into a chip
 
-**The law caps what a ride-hailing app may take from each trip. LawChip etches that rule into a TapeOut circuit on X Layer, so a driver can check any trip in seconds — and anyone can prove that a platform's pay formula obeys the law on every possible trip.**
+![LawChip: the law, etched into a chip](docs/hero.png)
 
-Built for **X Layer TapeOut Accelerate** (Nov–Dec 2026). Demo data only: the platform "RideCo" is fictional. Not legal advice.
+**In Indonesia, a ride-hailing app may keep at most 8 % of a motorbike fare. Drivers say apps still take 20 %. LawChip turns that rule into a TapeOut circuit on X Layer, so anyone can check it: one trip at a time, or every trip a platform could ever charge.**
+
+Built for **X Layer TapeOut Accelerate** (Nov–Dec 2026). Interface in English and 中文. Demo data only: the platform "RideCo" is fictional. Not legal advice.
 
 ---
 
-## The problem
-- **Indonesia:** Presidential Regulation 27/2026 caps the app's take at **8 %** of a two-wheel ride fare, applied from **1 July 2026**. Fares must also stay inside the per-km band of each zone (decree KP 564/2022). Before the cap, drivers reported deductions of up to 50 %. In July 2026 a drivers' union said the real cut was **still above 20 %** because of extra fees, and a minister announced he would check the platforms.
-- **India (Karnataka Act 2025), China (algorithm-rule rights, minimum-earnings guidelines), Singapore, Malaysia, the EU (Directive 2024/2831):** the same movement everywhere, toward pay rules that workers can see and check.
-- **What nobody has:** a way to check *one trip*, or a whole pay formula, against the rule — without trusting the platform, and without handing your data to anyone.
+## The problem in 30 seconds
+- **The rule exists.** Presidential Regulation 27/2026 caps the app's cut at **8 %** of a two-wheel fare from **1 July 2026**. Fares must also stay inside the per-km band of each zone (decree KP 564/2022).
+- **Nobody can check it.** In July 2026 a drivers' union said the real cut was **still above 20 %**. A driver only has a receipt, and the platform's pay formula is a black box.
+- **It is not only Indonesia.** India (Karnataka, 2025), China (rules for delivery riders' pay and algorithms), Singapore, Malaysia and the EU (Directive 2024/2831) are all moving toward pay rules that workers can see and check.
 
-## What LawChip does
-| Screen | Who | What happens |
+## The demo: 5 steps, 1 minute
+The site is one page that you scroll through. Each step has one button.
+
+| # | Step | What you see |
 |---|---|---|
-| **Cek Potongan** ("check the cut") | driver | Enters fare, passenger total, payout, distance and zone. The law circuit decides each clause (cut ≤ 8 %, fare inside the zone band, valid zone). The numbers stay in the page; optionally the **X Layer processor confirms the same answer, bit for bit**. |
-| **Cross receipts** | passenger + driver | The passenger signs their half (fare, total, zone, distance) and sends a link; the data travels in the URL fragment, never sent to a server. The driver adds the payout and signs too: **a report signed by two parties with opposite interests**. |
-| **Prove a formula** | association, regulator, platform | A platform's pay formula is itself a TapeOut circuit. LawChip composes **law ∘ formula** and runs **all 524,288 possible trips** through it in the browser (bit-sliced, ~0.2 s). RideCo v1 hides an extra cut on long evening trips: **59,712 illegal trips found**, the first one confirmed by the X Layer processor. RideCo v2: **compliant on all 393,216 valid trips**. |
-| **Association** | drivers' association | Imports reports, re-checks both signatures and the verdict against the rule in force on the trip date, and aggregates violations and the excess taken. A tampered report is rejected. |
-| **Under the hood** | everyone | Circuits, the law file, and a **stateful rule** (earnings ≥ minimum wage over a week, kept in latches) replayed step by step. |
+| 1 | **One trip, one verdict** | A Jakarta trip: fare Rp 32.000, driver paid Rp 25.600. The law chip says **Rp 3.840 taken above the legal limit** (20 % kept, 8 % allowed). **Confirm on X Layer** asks the on-chain processor, which returns the same verdict, bit for bit. You can also try your own numbers. |
+| 2 | **The passenger confirms** | The driver sends a link. The page shows the passenger's phone: they check the fare and sign. Then it shows the driver's phone: they add the amount received and sign. That gives **a report signed by two people with opposite interests**, and neither of them is the platform. |
+| 3 | **The association sees every case** | It receives 24 reports from members and re-checks both signatures and each verdict with the same chip. It adds up how much was taken above the law. **A report changed after signing is rejected.** Real report files can be imported. |
+| 4 | **Audit the platform's formula** | The platform's pay formula is a circuit too. LawChip runs **all 524,288 possible trips** through *formula → law* in the browser, in about 0.2 s. **RideCo v1: 59,712 illegal trips** (a hidden extra cut on long evening trips), confirmed on X Layer. **RideCo v2: legal on every trip.** |
+| 5 | **How it works** | The 2,017 gates of the law chip, lit up for the trip in step 1. Also the rule file and a **rule with memory**: a week's earnings against the minimum wage, kept in latches and replayed step by step. |
 
-Interface in **English and Chinese (中文)**; the receipt uses Indonesian terms.
-
-## Why TapeOut, and not a web form or a Solidity contract
-- **The rule is a frozen, versioned object.** Each law version is a circuit NFT. `RuleBook` is append-only and gives the version **in force on the trip's date**. A new decree means a new version; the old trips keep their old rule.
-- **Anyone checks it for free and in private.** `eval` / `step` are read-only. The page evaluates the same netlist locally, and asks the processor only if you want a confirmation.
-- **A netlist can be checked exhaustively.** Composing two pure NAND circuits and sweeping every input is natural for a netlist, and very hard for arbitrary EVM bytecode. That is what makes "this formula is legal on *every* trip" a provable statement.
-- **Safe to plug in a stranger's logic.** A circuit cannot call another contract or write state (TapeOut white paper), so an association can load any platform's formula without risk.
+## Why a TapeOut circuit, and not a web form or a Solidity contract
+- **A law is a frozen, versioned object.** Each version of the rule is a circuit NFT. `RuleBook` is append-only and returns the version **in force on the trip's date**. A new decree is a new version; old trips keep their old rule.
+- **Checking is free and private.** `eval` and `step` are read-only. The page runs the same netlist locally, and only calls the processor when you press *Confirm on X Layer*.
+- **A netlist can be checked on every input.** Chaining two NAND circuits and sweeping all their inputs is natural for a netlist, and very hard for arbitrary EVM bytecode. That is what makes "this formula is legal on *every* trip" something you can prove.
+- **Running someone else's logic is safe.** A circuit cannot call another contract or write state (TapeOut white paper), so an association can load any platform's formula without risk.
 - **The site lives on chain.** The page is served from the law circuit's own DeWEB container.
 
-## TapeOut building blocks used
-- **Our own processor "LawChip"** created with the factory's `createCPU` (transistor price 0; factory fees are paid in BEM).
+## What is on chain
+- **Our own processor, "LawChip"**, created with the factory's `createCPU`. The transistor price is 0; factory fees are paid in BEM.
 - **4 circuits** (NAND + LATCH, TAP-02):
 
   | Circuit | Gates | Latches | In → out | Role |
@@ -38,28 +40,30 @@ Interface in **English and Chinese (中文)**; the receipt uses Indonesian terms
   | `ID-2W-CUT` v1 | 2,017 | 0 | 53 → 5 | the law: cut ≤ 8 %, per-km floor and ceiling per zone, minimum fares, valid zone |
   | `RIDECO-V1` | 2,237 | 0 | 19 → 42 | fictional platform formula, with a hidden extra cut |
   | `RIDECO-V2` | 1,910 | 0 | 19 → 42 | fictional platform formula, compliant |
-  | `MINWAGE-DEMO` | 859 | 34 | 23 → 2 | stateful rule: weekly earnings ≥ minimum wage × active time (example wage) |
-- **`eval` and `step`** in read-only calls (confirmation, replay).
-- **`RuleBook`** (Solidity): append-only versions of a law, `ruleAt(date)`, netlist hash checked against the processor, and self-declared formulas.
-- **DeWEB + TapeKit:** the page, one self-contained file served from the law circuit's container.
+  | `MINWAGE-DEMO` | 859 | 34 | 23 → 2 | rule with memory: weekly earnings ≥ minimum wage × active time (example wage) |
+- **`RuleBook`** (Solidity): append-only versions of a law, `ruleAt(date)`, the netlist hash checked against the processor, and formulas that platforms declare themselves.
+- **DeWEB + TapeKit:** the whole site is one self-contained file served from the law circuit's container.
 
-## How the law becomes a circuit
-A plain-text rule file (`circuits/laws/id-2w-cut-v1.law`) is compiled to a netlist. Everything is in integers:
-- **R1** `25·G ≥ 23·T` (92/100 = 23/25), with amounts in Rp 100.
-- **R2** `20·T ≥ D·rmin(Z)/50` and `T ≥ min_low(Z)`.
-- **R3** `20·T ≤ D·rmax(Z)/50` or `T ≤ min_high(Z)`.
-- **R4** `Z ≠ 0`.
+## How a law becomes a circuit
+A short text file (`circuits/laws/id-2w-cut-v1.law`) is compiled to a netlist. Everything is in whole numbers (amounts in Rp 100, distances in 0.1 km):
 
-Rounding always goes in the platform's favour, so a red cross is never a rounding artefact. The same file feeds a **Python reference**, and the circuit equals it on every boundary and 204,800 random inputs.
+| Clause | Meaning | In the circuit |
+|---|---|---|
+| R1 | the app keeps at most 8 % | `25·G ≥ 23·T` |
+| R2 | the fare is not below the zone floor | `20·T ≥ D·rmin(Z)/50` and `T ≥ min_low(Z)` |
+| R3 | the fare is not above the zone ceiling | `20·T ≤ D·rmax(Z)/50` or `T ≤ min_high(Z)` |
+| R4 | the zone is valid | `Z ≠ 0` |
+
+Rounding always favours the platform, so a red cross is never a rounding artefact. The same file feeds a Python reference, and the circuit matches it on every boundary case and on 204,800 random inputs.
 
 ## Verified
 | Check | Result |
 |---|---|
 | Law circuit vs Python reference | all boundaries (exactly 92 %, exactly on the per-km band) + 204,800 random inputs |
-| RideCo v1/v2 vs reference; exhaustive proof | v2: 0 violations on 393,216 valid trips; v1: 59,712, all long evening trips |
-| JS engine (browser) vs Python | identical counts; 524,288 trips in ~200 ms |
-| Stateful rule | 300 random weeks equal the reference; reset after each week |
-| On the **real processor** (X Layer fork) | 107 `eval`/`step` calls equal the reference |
+| Formula proof | RideCo v2: 0 violations on 393,216 valid trips; RideCo v1: 59,712, all long evening trips |
+| Browser engine vs Python | identical counts; 524,288 trips in about 200 ms |
+| Rule with memory | 300 random weeks match the reference; resets after each week |
+| On the **real processor** (X Layer fork) | 107 `eval`/`step` calls match the reference |
 | `RuleBook` (Foundry, X Layer fork) | 8/8: append-only, version by date, hash check, publisher only, open declarations |
 | Our simulator vs **official TAP-02 vectors** | 7/7 |
 
@@ -68,26 +72,35 @@ Run everything: `scripts/test.sh`.
 ## Deployments
 | Network | Status |
 |---|---|
-| X Layer fork (local) | full deployment rehearsed: processor, 4 circuits, RuleBook, rule v1, 2 formulas, DeWEB `1.2.<n>.tape` |
-| X Layer mainnet | **to be deployed by the author**. Plan, read on chain: ~0.088 OKB (of which 0.08 is the DeWEB container) + 0.12 BEM. Addresses will be listed here. |
+| X Layer fork (local) | full deployment rehearsed: processor, 4 circuits, RuleBook, rule v1, 2 formulas, DeWEB site |
+| X Layer mainnet | **to be deployed.** Cost plan read on chain: about 0.088 OKB (0.08 of it for the DeWEB container) + 0.12 BEM. Addresses and the live link will be listed here. |
 
 ## Honest limits
-- **The circuit checks the rule, not the numbers.** The numbers are vouched for by the people who sign them; the passenger and driver signatures are what make a report strong.
-- **The rule figures come from press reports** of Perpres 27/2026 and KP 564/2022. The official texts must be checked, and whether the 8 % applies to passenger-side fees is contested. That clause (R5) is left to a later version, which is exactly what versioning is for.
-- **A processor confirmation is an `eth_call`**, which shows the trip numbers to the RPC node. The page only asks the processor when you press "Confirm on X Layer".
-- **TapeOut processors are beacon proxies, and the factory is not sealed yet** (TAP-02, Security).
-- **Reports are signed files for now.** Sending them over TapeRelay (gasless messaging) needs secp256k1, EIP-712 and sealed boxes in the browser; it is the next step.
+- **The chip checks the rule, not the numbers.** People vouch for the numbers with their signatures; that is why the passenger's signature matters.
+- **The rule figures come from press reports** of Perpres 27/2026 and KP 564/2022 and must be checked against the official texts. Whether the 8 % also covers passenger-side fees is disputed; that clause is left to a later version, which is what versioning is for.
+- **"Confirm on X Layer" is an `eth_call`,** so the X Layer node sees the trip numbers. Without the button, nothing leaves the page.
+- **Reports are signed files for now.** Sending them over TapeRelay (gasless messages) is the next step.
+- **TapeOut processors are upgradeable proxies** until the factory is sealed (TAP-02, Security).
 - **RideCo is fictional.** No real platform, logo or data is used.
 
-## Run locally
+## Run it locally
 ```
 scripts/test.sh                                   # all tests (fork tests read https://rpc.xlayer.tech)
 python3 circuits/build.py && python3 web/build.py # offline page -> web/dist/offline/index.html
 anvil --fork-url https://rpc.xlayer.tech --port 8547 &
 RPC=http://127.0.0.1:8547 python3 deploy/deploy.py --network fork
-python3 web/build.py --deployment fork            # page wired to the fork
+python3 web/build.py --deployment fork            # page wired to the fork -> web/dist/fork/index.html
 python3 deploy/deploy.py --network mainnet --plan --rpc https://rpc.xlayer.tech/   # read-only cost plan
 ```
 
 ## Repository
-`circuits/` rule files, compiler, references, prover, tests · `contracts/` RuleBook + fork tests · `web/` engine, app, build · `deploy/` end-to-end deploy · `deweb/` publisher · `PREEXISTING.md` code reused from our earlier entry (Hardwired).
+| Folder | Contents |
+|---|---|
+| `circuits/` | rule files, compiler, Python references, prover, tests |
+| `contracts/` | `RuleBook` and fork tests (Foundry) |
+| `web/` | browser engine, the page, build script |
+| `deploy/` | end-to-end deployment (fork and mainnet) |
+| `deweb/` | publisher for the on-chain site |
+| `docs/` | images for this README |
+
+`PREEXISTING.md` lists the code reused from our earlier TapeOut entry (Hardwired).
