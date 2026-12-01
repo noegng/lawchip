@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -35,7 +36,8 @@ def main():
         if a.rpc:
             config["rpc"] = a.rpc
         name = a.deployment
-    out = (html.replace("/*__ENGINE__*/", engine)
+    bg = "data:image/png;base64," + base64.b64encode(open(os.path.join(src, "bg.png"), "rb").read()).decode()
+    out = (html.replace("__BG__", bg).replace("/*__ENGINE__*/", engine)
                .replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
                .replace("/*__CONFIG__*/null", json.dumps(config, separators=(",", ":")) if config else "null")
                .replace("/*__CORE__*/", core)
