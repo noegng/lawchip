@@ -17,7 +17,7 @@ Built for **X Layer TapeOut Accelerate** (Nov–Dec 2026). Demo data only: the p
 | **Cek Potongan** ("check the cut") | driver | Enters fare, passenger total, payout, distance and zone. The law circuit decides each clause (cut ≤ 8 %, fare inside the zone band, valid zone). The numbers stay in the page; optionally the **X Layer processor confirms the same answer, bit for bit**. |
 | **Cross receipts** | passenger + driver | The passenger signs their half (fare, total, zone, distance) and sends a link; the data travels in the URL fragment, never sent to a server. The driver adds the payout and signs too: **a report signed by two parties with opposite interests**. |
 | **Prove a formula** | association, regulator, platform | A platform's pay formula is itself a TapeOut circuit. LawChip composes **law ∘ formula** and runs **all 524,288 possible trips** through it in the browser (bit-sliced, ~0.2 s). RideCo v1 hides an extra cut on long evening trips: **59,712 illegal trips found**, the first one confirmed by the X Layer processor. RideCo v2: **compliant on all 393,216 valid trips**. |
-| **Association** | drivers' association | Imports reports, re-checks both signatures and the verdict against the rule in force on the trip date, and aggregates violations and the excess taken. A tampered report is rejected. CSV export. |
+| **Association** | drivers' association | Imports reports, re-checks both signatures and the verdict against the rule in force on the trip date, and aggregates violations and the excess taken. A tampered report is rejected. |
 | **Under the hood** | everyone | Circuits, the law file, and a **stateful rule** (earnings ≥ minimum wage over a week, kept in latches) replayed step by step. |
 
 Interface in **English and Chinese (中文)**; the receipt uses Indonesian terms.
@@ -74,7 +74,7 @@ Run everything: `scripts/test.sh`.
 ## Honest limits
 - **The circuit checks the rule, not the numbers.** The numbers are vouched for by the people who sign them; the passenger and driver signatures are what make a report strong.
 - **The rule figures come from press reports** of Perpres 27/2026 and KP 564/2022. The official texts must be checked, and whether the 8 % applies to passenger-side fees is contested. That clause (R5) is left to a later version, which is exactly what versioning is for.
-- **A processor confirmation is an `eth_call`**, which shows the trip numbers to the RPC node. Use "local only" to avoid it.
+- **A processor confirmation is an `eth_call`**, which shows the trip numbers to the RPC node. Untick "Confirm on X Layer" to keep everything in the page.
 - **TapeOut processors are beacon proxies, and the factory is not sealed yet** (TAP-02, Security).
 - **Reports are signed files for now.** Sending them over TapeRelay (gasless messaging) needs secp256k1, EIP-712 and sealed boxes in the browser; it is the next step.
 - **RideCo is fictional.** No real platform, logo or data is used.
