@@ -36,6 +36,7 @@ const W = {
     p3: "Anyone can check", p3p: "Free and private: this page runs the same chip; X Layer can confirm.", p4: "Every trip, not a sample", p4p: "A formula is tested on all 524,288 possible trips in a fraction of a second.",
     chip: "These are the <b>2,017 logic gates</b> of the rule, computed for the trip in step 1. Lit gates carry a 1. The same chip lives on X Layer: anyone can run it, nobody can change it.", chipl: "Circuit ID-2W-CUT v1",
     lawfile: "Read the rule file (version 1)", limits: "Honest limits: RideCo is fictional. The rule figures come from press reports of Perpres 27/2026 and KP 564/2022 and must be checked against the official texts. The chip checks the rule, not the numbers: people vouch for those with their signatures. Confirming on X Layer sends the trip numbers to an X Layer node. Reports are signed files for now; sending them over TapeRelay is the next step. TapeOut processors are upgradeable proxies until the factory is sealed.",
+    s2go: "Ask the passenger to confirm", flow: ["The driver sends a link", "The passenger signs", "The driver signs"], on_pax: "On the passenger’s phone", on_drv: "Back on the driver’s phone", copied_pax: "Link copied — this is what the passenger sees", pax_p2: "Check the fare you paid, correct it if needed, then sign.", drv_p: "The passenger confirmed the fare. You received {got}: add your signature to complete the report.", signed_pax: "Signed — the driver gets the confirmation", restart: "Start again",
     chainopt: "Confirm on X Layer (sends these numbers to an X Layer node)",
     pax_t: "Your driver asks you to confirm the fare", pax_p: "Check what you paid, correct it if needed, then sign. You get a link to send back to your driver.", pax_fare: "Fare you paid", pax_total: "Total you paid", pax_sign: "Confirm and sign", pax_back: "Send this link back to your driver", copy: "Copy",
     drv_pax: "The passenger signed this fare", drv_add: "Add my signature as the driver", drv_hint: "Check “Driver received” in step 1 (Try your own numbers), then sign.",
@@ -71,6 +72,7 @@ const W = {
     p3: "任何人都能核对", p3p: "免费且私密：本页运行同一枚芯片，X Layer 可以确认。", p4: "每一单，而不是抽样", p4p: "一个公式在不到一秒内用全部 524,288 种可能的行程检验。",
     chip: "这是规则的 <b>2,017 个逻辑门</b>，按第 1 步那一单计算。亮起的门输出 1。同一枚芯片存在 X Layer 上：任何人都能运行，没有人能修改。", chipl: "电路 ID-2W-CUT 第 1 版",
     lawfile: "阅读规则文件（第 1 版）", limits: "如实说明：RideCo 是虚构的。规则数字来自对 Perpres 27/2026 和 KP 564/2022 的媒体报道，须以官方文本核实。芯片核对的是规则而不是数字：数字由当事人用签名担保。在 X Layer 上确认会把行程数字发送给一个 X Layer 节点。报告目前是签名文件，通过 TapeRelay 发送是下一步。在工厂合约封存之前，TapeOut 处理器是可升级的代理合约。",
+    s2go: "请乘客确认", flow: ["司机发送链接", "乘客签名", "司机签名"], on_pax: "在乘客的手机上", on_drv: "回到司机的手机上", copied_pax: "链接已复制 —— 这是乘客看到的画面", pax_p2: "核对你支付的车费，必要时修改，然后签名。", drv_p: "乘客已确认车费。你到手 {got}：加上你的签名即可完成报告。", signed_pax: "已签名 —— 司机收到确认", restart: "重新开始",
     chainopt: "在 X Layer 上确认（会把这些数字发送给一个 X Layer 节点）",
     pax_t: "你的司机请你确认车费", pax_p: "核对你付的金额，必要时修改，然后签名。你会得到一个链接，发回给司机即可。", pax_fare: "你支付的车费", pax_total: "你的总付款", pax_sign: "确认并签名", pax_back: "把这个链接发回给司机", copy: "复制",
     drv_pax: "乘客已为这笔车费签名", drv_add: "以司机身份添加我的签名", drv_hint: "请先在第 1 步（试试你自己的数字）中核对“司机到手”，然后签名。",
@@ -159,38 +161,43 @@ async function driverSign() {
   const v = verdict(S.trip); if (v.noRule || v.invalid) return;
   const dk = await myKey("driver");
   const payload = { v: 1, rule: { jur: "ID", key: "2W-CUT", version: 1 }, trip: { date: S.trip.date, ...v.u }, verdict: v.out, pax: S.paxPart };
-  S.sig = { report: { ...payload, driver: { pub: dk.pub, sig: await sign(dk, payload) } } }; S.done.add(1); paint2(); paintDots();
+  S.sig = { report: { ...payload, driver: { pub: dk.pub, sig: await sign(dk, payload) } } }; S.mode = null; S.done.add(1); paint2(); paintDots();
 }
+const askLink = (tr) => location.origin + location.pathname + "#ask=" + b64u(new TextEncoder().encode(JSON.stringify({ date: tr.date, Z: tr.Z, km: tr.km, fare: tr.fare, total: tr.total })));
+function flowBar(n) { return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px">${L("flow").map((x, i) => `<span class="lab ${i < n ? "green" : i === n ? "red" : "grey"}" style="padding:4px 10px;border-radius:999px;${i === n ? "background:var(--plum);color:#fff" : ""}">${i < n ? "✓" : i + 1} · ${x}</span>`).join("")}</div>`; }
+function phone(label, body) { return `<div class="fade" style="border:2px solid var(--plum);border-radius:18px;padding:18px 20px;background:var(--card)"><div style="font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);margin-bottom:10px">📱 ${label}</div>${body}</div>`; }
 function paint2() {
-  const tr = S.trip;
+  const tr = S.trip, demo = !S.real;
   if (S.mode === "pax") {
-    $("c2").innerHTML = `<h3 style="font:700 22px var(--serif);margin:0 0 6px">${t("pax_t")}</h3><p class="say" style="margin:0 0 10px">${t("pax_p")}</p>
+    $("c2").innerHTML = (demo ? flowBar(1) : "") + phone(t("on_pax"), `<h3 style="font:700 22px var(--serif);margin:0 0 6px">${t("pax_t")}</h3><p class="say" style="margin:0 0 10px">${t(demo ? "pax_p2" : "pax_p")}</p>
       <div class="row2"><div class="field"><label>${t("pax_fare")}</label><input id="p_fare" type="number" step="100" value="${tr.fare}"></div><div class="field"><label>${t("pax_total")}</label><input id="p_total" type="number" step="100" value="${tr.total}"></div></div>
       <p class="small" style="color:var(--mute);margin:0 0 12px">${tr.date} · ${L("zlong")[tr.Z]} · ${(+tr.km).toFixed(1)} km</p><button class="btn" id="p_sign">${t("pax_sign")}</button>
-      ${S.paxLink ? `<div class="fade" style="margin-top:18px"><b>${t("pax_back")}</b><div class="receipt" style="margin:8px 0;word-break:break-all">${S.paxLink}</div><button class="btn ghost" id="p_copy">${t("copy")}</button></div>` : ""}`;
+      ${S.paxLink ? `<div class="fade" style="margin-top:18px"><b>${t("pax_back")}</b><div class="receipt" style="margin:8px 0;word-break:break-all">${S.paxLink}</div><button class="btn ghost" id="p_copy">${t("copy")}</button></div>` : ""}`);
     $("p_sign").onclick = async () => {
-      const fare = +$("p_fare").value, total = +$("p_total").value; S.trip.fare = fare; S.trip.total = total;
+      S.trip.fare = +$("p_fare").value; S.trip.total = +$("p_total").value;
       const pk = await myKey("passenger"), u = units(S.trip), pt = { date: S.trip.date, Z: u.Z, D: u.D, T: u.T, P: u.P };
-      S.paxLink = location.origin + location.pathname + "#r=" + b64u(new TextEncoder().encode(JSON.stringify({ trip: pt, pub: pk.pub, sig: await sign(pk, pt) })));
-      paint1(); paint2();
+      S.paxPart = { trip: pt, pub: pk.pub, sig: await sign(pk, pt) };
+      paint1();
+      if (demo) { S.mode = "drv"; toast(t("signed_pax")); paint2(); return; }
+      S.paxLink = location.origin + location.pathname + "#r=" + b64u(new TextEncoder().encode(JSON.stringify(S.paxPart))); paint2();
     };
     if ($("p_copy")) $("p_copy").onclick = () => { navigator.clipboard?.writeText(S.paxLink); toast(t("copied")); };
     return;
   }
-  if (S.paxPart && !S.sig) {
-    $("c2").innerHTML = `<div class="fade">${sigRow("🧑", t("s2pax"), t("drv_pax") + " · " + rp(S.paxPart.trip.T * 100), S.paxPart.pub)}<p class="say" style="margin:14px 0">${t("drv_hint")}</p><button class="btn" id="b2s">${t("drv_add")}</button></div>`;
+  if (S.mode === "drv" && S.paxPart && !S.sig) {
+    $("c2").innerHTML = flowBar(2) + phone(t("on_drv"), `${sigRow("🧑", t("s2pax"), t("drv_pax") + " · " + rp(S.paxPart.trip.T * 100), S.paxPart.pub)}<p class="say" style="margin:14px 0">${t("drv_p", { got: rp(tr.got) })}</p><button class="btn" id="b2s">${t("drv_add")}</button>`);
     $("b2s").onclick = driverSign; return;
   }
-  if (!S.sig) $("c2").innerHTML = `<div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="b2">${t("s2b")}</button><button class="btn" id="b2l">${t("s2link")}</button></div>`;
-  else { const r = S.sig.report; $("c2").innerHTML = `<div class="fade">${r.pax ? sigRow("🧑", t("s2pax"), t("s2p1", { date: tr.date, z: L("zones")[tr.Z], km: (+tr.km).toFixed(1), fare: rp(r.pax.trip.T * 100) }), r.pax.pub) : ""}${sigRow("🏍️", t("s2drv"), t("s2p2", { got: rp(tr.got) }), r.driver.pub)}
-    <p class="say" style="margin-top:14px">${t("s2rep")}</p><div style="margin-top:14px"><button class="btn ghost" id="b2d">${t("s2dl")}</button></div></div>`; }
-  if ($("b2")) $("b2").onclick = async () => {
-    const v = verdict(S.trip); if (v.noRule || v.invalid) return;
-    const pk = await myKey("passenger"), pt = { date: tr.date, Z: v.u.Z, D: v.u.D, T: v.u.T, P: v.u.P };
-    S.paxPart = { trip: pt, pub: pk.pub, sig: await sign(pk, pt) }; await driverSign();
-  };
-  if ($("b2l")) $("b2l").onclick = () => { navigator.clipboard?.writeText(location.origin + location.pathname + "#ask=" + b64u(new TextEncoder().encode(JSON.stringify({ date: tr.date, Z: tr.Z, km: tr.km, fare: tr.fare, total: tr.total })))); toast(t("copied")); };
-  if ($("b2d")) $("b2d").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S.sig.report)], { type: "application/json" })); a.download = `lawchip-report-${tr.date}.json`; a.click(); };
+  if (!S.sig) {
+    $("c2").innerHTML = flowBar(0) + `<button class="btn" id="b2">${t("s2go")}</button>`;
+    $("b2").onclick = () => { navigator.clipboard?.writeText(askLink(tr)).catch(() => {}); S.real = false; S.mode = "pax"; S.paxPart = null; paint2(); toast(t("copied_pax")); };
+    return;
+  }
+  const r = S.sig.report;
+  $("c2").innerHTML = flowBar(3) + `<div class="fade">${r.pax ? sigRow("🧑", t("s2pax"), t("s2p1", { date: tr.date, z: L("zones")[tr.Z], km: (+tr.km).toFixed(1), fare: rp(r.pax.trip.T * 100) }), r.pax.pub) : ""}${sigRow("🏍️", t("s2drv"), t("s2p2", { got: rp(tr.got) }), r.driver.pub)}
+    <p class="say" style="margin-top:14px">${t("s2rep")}</p><div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn ghost" id="b2d">${t("s2dl")}</button><button class="btn ghost" id="b2r">${t("restart")}</button></div></div>`;
+  $("b2d").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S.sig.report)], { type: "application/json" })); a.download = `lawchip-report-${tr.date}.json`; a.click(); };
+  $("b2r").onclick = () => { S.sig = null; S.paxPart = null; S.mode = null; paint2(); };
 }
 async function recheck(rep) {
   const payload = { v: rep.v, rule: rep.rule, trip: rep.trip, verdict: rep.verdict, pax: rep.pax };
@@ -283,7 +290,7 @@ function render() {
   document.querySelectorAll(".lang button").forEach((b) => { b.classList.toggle("on", b.dataset.lang === LANG); b.onclick = () => { LANG = b.dataset.lang; localStorage.setItem("lawchip.lang", LANG); const y = window.scrollY; render(); window.scrollTo(0, y); }; });
   $("go").onclick = () => $("s0").scrollIntoView();
   document.querySelectorAll(".step-dot").forEach((d) => (d.onclick = () => $("s" + d.dataset.s).scrollIntoView()));
-  const upd = () => { const tr = S.trip; tr.fare = +$("f_fare").value; tr.got = +$("f_got").value; tr.date = $("f_date").value; tr.km = +$("f_km").value; tr.Z = +$("f_zone").value; tr.total = +$("f_total").value; S.sig = null; scheduleChain(); paint1(); paint2(); };
+  const upd = () => { const tr = S.trip; tr.fare = +$("f_fare").value; tr.got = +$("f_got").value; tr.date = $("f_date").value; tr.km = +$("f_km").value; tr.Z = +$("f_zone").value; tr.total = +$("f_total").value; S.sig = null; if (!S.real) { S.paxPart = null; S.mode = null; } scheduleChain(); paint1(); paint2(); };
   ["f_fare", "f_got", "f_date", "f_km", "f_zone", "f_total"].forEach((id) => $(id).addEventListener("input", upd));
   document.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => audit(b.dataset.f)));
   if ($("f_chain")) $("f_chain").onchange = () => { S.local = !$("f_chain").checked; scheduleChain(); paint1(); };
@@ -294,8 +301,8 @@ window.addEventListener("scroll", paintDots, { passive: true });
 (async () => {
   const r = location.hash.match(/^#r=([\w-]+)/), ask = location.hash.match(/^#ask=([\w-]+)/);
   try {
-    if (r) { const part = JSON.parse(new TextDecoder().decode(unb64u(r[1]))); if (await verify(part.pub, part.trip, part.sig)) { S.paxPart = part; S.mode = "drv"; S.trip = { ...S.trip, date: part.trip.date, Z: part.trip.Z, km: part.trip.D / 10, fare: part.trip.T * 100, total: part.trip.P * 100 }; } }
-    if (ask) { const f = JSON.parse(new TextDecoder().decode(unb64u(ask[1]))); S.trip = { ...S.trip, ...f }; S.mode = "pax"; }
+    if (r) { const part = JSON.parse(new TextDecoder().decode(unb64u(r[1]))); if (await verify(part.pub, part.trip, part.sig)) { S.paxPart = part; S.mode = "drv"; S.real = true; S.trip = { ...S.trip, date: part.trip.date, Z: part.trip.Z, km: part.trip.D / 10, fare: part.trip.T * 100, total: part.trip.P * 100 }; } }
+    if (ask) { const f = JSON.parse(new TextDecoder().decode(unb64u(ask[1]))); S.trip = { ...S.trip, ...f }; S.mode = "pax"; S.real = true; }
   } catch {}
   render();
   if (S.mode) setTimeout(() => $("s1").scrollIntoView(), 50);
