@@ -10,10 +10,10 @@ const pct = (x) => (Math.round(x * 10) / 10).toLocaleString(LANG === "zh" ? "zh-
 
 const W = {
   en: {
-    eyebrow: "X Layer · TapeOut Accelerate", tagline: "The law, etched into a chip.",
-    hero: "In Indonesia, a ride-hailing app may keep <b>at most 8 %</b> of a motorbike fare. Drivers say apps still take <b>20 %</b>. LawChip lets anyone check it — trip by trip, and on every trip a platform could ever charge.",
+    eyebrow: "X Layer · TapeOut Accelerate", tagline: "The law, etched into a chip",
+    hero: "In Indonesia, a ride-hailing app may keep <b>at most 8 %</b> of a motorbike fare. Drivers say apps still take <b>20 %</b>. LawChip lets anyone check it, trip by trip, and on every trip a platform could ever charge.",
     start: "Start the 1-minute demo", steps: ["A trip", "The passenger", "The association", "The platform", "How it works"],
-    s1t: "One trip. One verdict.", s1w: "A motorbike ride in Jakarta. The passenger paid Rp 32.000, the driver received Rp 25.600. The rule, etched into a chip on X Layer, gives its verdict.",
+    s1t: "One trip, one verdict", s1w: "A motorbike ride in Jakarta. The passenger paid Rp 32.000, the driver received Rp 25.600. The rule, etched into a chip on X Layer, gives its verdict.",
     rc_fict: "fictional · demo", rc_fare: "Tarif perjalanan", rc_fee: "Biaya layanan", rc_total: "Total dibayar", rc_pay: "Pendapatan pengemudi", rc_cut: "Potongan aplikator",
     over: "taken above the legal limit", legal: "Within the law", legal_cap: "the app kept {p}",
     say_bad: "The app kept <b>{p}</b> of the fare ({a}). The law allows <b>8 %</b> ({b}).", say_ok: "The app kept <b>{p}</b> of the fare ({a}). The law allows up to <b>8 %</b> ({b}).",
@@ -22,21 +22,21 @@ const W = {
     st_ok: "The X Layer processor returned the same verdict, bit for bit", st_wait: "Asking the X Layer processor…", st_bad: "The X Layer processor disagrees — verdict withheld", st_off: "Computed in this page from the rule sealed on X Layer", st_local: "Could not reach X Layer — computed in this page only", btn_chain: "Confirm on X Layer", st_idle: "Computed in this page. The button asks the chip on X Layer for the same verdict (it sends the trip numbers to an X Layer node).", again: "ask again",
     norule: "No rule yet", norule_s: "The 8 % cap applies to trips from 1 July 2026.",
     own: "Try your own numbers", paid: "Fare paid by the passenger", got: "Driver received", date: "Date", km: "Distance (km)", zone: "Zone", total: "Passenger total incl. app fee", priv: "Checked in your browser. Only the “Confirm on X Layer” button sends these numbers to an X Layer node.",
-    next: "Next", s2t: "The passenger confirms the fare.", s2w: "The fare comes from the passenger, the payout from the driver. Two people, two signatures — neither from the platform. That is evidence, not a screenshot.",
-    s2b: "Sign as passenger and driver", s2pax: "Passenger", s2drv: "Driver", s2sig: "signed", s2rep: "The report is ready for the association.", s2dl: "Download the report", s2link: "Send a real link to a passenger",
+    next: "Next", s2t: "The passenger confirms the fare", s2w: "The fare comes from the passenger, the payout from the driver. Two people, two signatures — neither from the platform. That is evidence, not a screenshot.",
+    s2b: "Sign as passenger and driver", s2pax: "Passenger", s2drv: "Driver", s2sig: "signed", s2rep: "The report is ready for the association", s2dl: "Download the report", s2link: "Send a real link to a passenger",
     s2p1: "confirms: {date}, {z}, {km} km, fare {fare}", s2p2: "adds: received {got}",
-    s3t: "The association sees every case.", s3w: "Members send their reports. The association re-checks each one — both signatures, the date, the verdict, with the same chip — and sees how much was taken above the law.",
+    s3t: "The association sees every case", s3w: "Members send their reports. The association re-checks each one — both signatures, the date, the verdict, with the same chip — and sees how much was taken above the law.",
     s3b: "Receive 24 reports from members", k1: "reports verified", k2: "illegal trips", k3: "confirmed by passengers", k4: "taken above the limit",
     th: ["Date", "Zone", "Fare", "App kept", "Above limit", "Ruling"], lab_ill: "illegal", lab_leg: "legal", lab_rej: "rejected", s3tamp: "One report was changed after signing: it is rejected automatically.",
-    s4t: "Audit the platform’s pay formula — on every trip.", s4w: "The platform publishes its pay formula as a TapeOut circuit. LawChip runs every possible trip through the formula and then through the law. Not a sample: all of them, in your browser.",
+    s4t: "Audit the platform’s pay formula on every trip", s4w: "The platform publishes its pay formula as a TapeOut circuit. LawChip runs every possible trip through the formula and then through the law. Not a sample: all of them, in your browser.",
     v1: "Audit RideCo v1", v2: "Audit RideCo v2", s4bad: "trips break the law", s4bads: "out of {n} possible trips · checked in {ms} ms", s4find: "Long evening trips (over 20 km) carry a hidden extra cut.",
-    s4ex: "{km} km · {z} · {slot} → the app keeps {p}", s4ok: "Legal on every trip", s4oks: "{n} possible trips · checked in {ms} ms · not a sample", s4conf: "Confirm on X Layer", s4confok: "✓ Confirmed by the X Layer processor.", fict: "RideCo is a fictional platform made for this demo.",
-    s5t: "How it works.", s5w: "Four ideas, and the chip that decided the trip above.",
+    s4ex: "{km} km · {z} · {slot} → the app keeps {p}", s4ok: "Legal on every trip", s4oks: "{n} possible trips · checked in {ms} ms · not a sample", s4conf: "Confirm on X Layer", s4confok: "Confirmed by the X Layer processor", fict: "RideCo is a fictional platform made for this demo.",
+    s5t: "How it works", s5w: "Four ideas, and the chip that decided the trip above.",
     p1: "The law becomes a chip", p1p: "A short rule file becomes 2,017 logic gates stored on X Layer.", p2: "Every version is sealed", p2p: "A new decree is a new version. A trip is judged by the rule in force on its date.",
     p3: "Anyone can check", p3p: "Free and private: this page runs the same chip; X Layer can confirm.", p4: "Every trip, not a sample", p4p: "A formula is tested on all 524,288 possible trips in a fraction of a second.",
     chip: "These are the <b>2,017 logic gates</b> of the rule, computed for the trip in step 1. Lit gates carry a 1. The same chip lives on X Layer: anyone can run it, nobody can change it.", chipl: "Circuit ID-2W-CUT v1",
     lawfile: "Read the rule file (version 1)", limits: "Honest limits: RideCo is fictional. The rule figures come from press reports of Perpres 27/2026 and KP 564/2022 and must be checked against the official texts. The chip checks the rule, not the numbers: people vouch for those with their signatures. Confirming on X Layer sends the trip numbers to an X Layer node. Reports are signed files for now; sending them over TapeRelay is the next step. TapeOut processors are upgradeable proxies until the factory is sealed.",
-    s2go: "Ask the passenger to confirm", flow: ["The driver sends a link", "The passenger signs", "The driver signs"], on_pax: "On the passenger’s phone", on_drv: "Back on the driver’s phone", copied_pax: "Link copied — this is what the passenger sees", pax_p2: "Check the fare you paid, correct it if needed, then sign.", drv_p: "The passenger confirmed the fare. You received {got}: add your signature to complete the report.", signed_pax: "Signed — the driver gets the confirmation", restart: "Start again",
+    s2go: "Ask the passenger to confirm", flow: ["The driver sends a link", "The passenger signs", "The driver signs"], on_pax: "On the passenger’s phone", on_drv: "Back on the driver’s phone", copied_pax: "Link copied. This is what the passenger sees", pax_p2: "Check the fare you paid, correct it if needed, then sign.", drv_p: "The passenger confirmed the fare. You received {got}: add your signature to complete the report.", signed_pax: "Signed. The driver gets the confirmation", restart: "Start again",
     pax_t: "Your driver asks you to confirm the fare", pax_p: "Check what you paid, correct it if needed, then sign. You get a link to send back to your driver.", pax_fare: "Fare you paid", pax_total: "Total you paid", pax_sign: "Confirm and sign", pax_back: "Send this link back to your driver", copy: "Copy",
     drv_pax: "The passenger signed this fare", drv_add: "Add my signature as the driver", drv_hint: "Check “Driver received” in step 1 (Try your own numbers), then sign.",
     s3imp: "Import report files", mw_t: "A rule with memory: a week’s earnings vs the minimum wage", mw_p: "The kind of rule China set for delivery riders in 2021: over a week, earnings must reach the minimum wage for the time worked. This circuit keeps running totals in its memory (latches) and rules when the week closes. Example wage: Rp 520 per active minute.", mw_b: "Replay a week", mw_th: ["Trip", "Earned", "Time", "Week total", "Minimum due", ""], wk: "Week closes", wk_ok: "≥ minimum", wk_bad: "below minimum",
@@ -45,10 +45,10 @@ const W = {
     zlong: { 1: "Zona I — Sumatra, Java outside Jabodetabek, Bali", 2: "Zona II — Jabodetabek", 3: "Zona III — Kalimantan, Sulawesi, Nusa Tenggara, Maluku, Papua" },
   },
   zh: {
-    eyebrow: "X Layer · TapeOut Accelerate", tagline: "把法律刻进芯片。",
-    hero: "在印尼，网约车平台对一单摩托车出行<b>最多只能抽 8%</b>。司机们说平台仍然抽走 <b>20%</b>。LawChip 让任何人都能核对 —— 逐单核对，也能对平台可能收取的每一单进行核对。",
+    eyebrow: "X Layer · TapeOut Accelerate", tagline: "把法律刻进芯片",
+    hero: "在印尼，网约车平台对一单摩托车出行<b>最多只能抽 8%</b>。司机们说平台仍然抽走 <b>20%</b>。LawChip 让任何人都能核对：逐单核对，也能对平台可能收取的每一单进行核对。",
     start: "开始 1 分钟演示", steps: ["一单行程", "乘客", "协会", "平台", "原理"],
-    s1t: "一单行程，一个判定。", s1w: "雅加达的一单摩托车出行。乘客付了 Rp 32.000，司机到手 Rp 25.600。刻在 X Layer 芯片上的规则给出判定。",
+    s1t: "一单行程，一个判定", s1w: "雅加达的一单摩托车出行。乘客付了 Rp 32.000，司机到手 Rp 25.600。刻在 X Layer 芯片上的规则给出判定。",
     rc_fict: "虚构 · 演示", rc_fare: "车费 Tarif perjalanan", rc_fee: "服务费 Biaya layanan", rc_total: "实付 Total dibayar", rc_pay: "司机到手 Pendapatan", rc_cut: "平台抽成 Potongan",
     over: "超出法定上限", legal: "合法", legal_cap: "平台抽了 {p}",
     say_bad: "平台抽走了车费的 <b>{p}</b>（{a}）。法律只允许 <b>8%</b>（{b}）。", say_ok: "平台抽走了车费的 <b>{p}</b>（{a}）。法律允许最多 <b>8%</b>（{b}）。",
@@ -57,21 +57,21 @@ const W = {
     st_ok: "X Layer 处理器逐位给出了相同判定", st_wait: "正在询问 X Layer 处理器……", st_bad: "X Layer 处理器结果不一致 —— 暂不给出判定", st_off: "由本页根据封存在 X Layer 上的规则计算", st_local: "无法连接 X Layer —— 仅在本页计算", btn_chain: "在 X Layer 上确认", st_idle: "已在本页计算。按钮会请 X Layer 上的芯片给出同一判定（会把行程数字发送给一个 X Layer 节点）。", again: "再问一次",
     norule: "尚无规则", norule_s: "8% 上限适用于 2026 年 7 月 1 日起的行程。",
     own: "试试你自己的数字", paid: "乘客支付的车费", got: "司机到手", date: "日期", km: "距离（公里）", zone: "区域", total: "乘客总付款（含服务费）", priv: "在你的浏览器中核对。只有“在 X Layer 上确认”按钮会把这些数字发送给一个 X Layer 节点。",
-    next: "下一步", s2t: "乘客确认车费。", s2w: "车费来自乘客，到手金额来自司机。两个人，两个签名 —— 都不来自平台。这是证据，而不是截图。",
-    s2b: "以乘客和司机身份签名", s2pax: "乘客", s2drv: "司机", s2sig: "已签名", s2rep: "报告已可提交给协会。", s2dl: "下载报告", s2link: "给真实乘客发送链接",
+    next: "下一步", s2t: "乘客确认车费", s2w: "车费来自乘客，到手金额来自司机。两个人，两个签名 —— 都不来自平台。这是证据，而不是截图。",
+    s2b: "以乘客和司机身份签名", s2pax: "乘客", s2drv: "司机", s2sig: "已签名", s2rep: "报告已可提交给协会", s2dl: "下载报告", s2link: "给真实乘客发送链接",
     s2p1: "确认：{date}，{z}，{km} 公里，车费 {fare}", s2p2: "补充：到手 {got}",
-    s3t: "协会看到每一个案件。", s3w: "会员提交报告。协会逐份核验 —— 双方签名、日期、判定，用的是同一枚芯片 —— 并看到超出法律部分一共被抽走了多少。",
+    s3t: "协会看到每一个案件", s3w: "会员提交报告。协会逐份核验 —— 双方签名、日期、判定，用的是同一枚芯片 —— 并看到超出法律部分一共被抽走了多少。",
     s3b: "接收 24 份会员报告", k1: "份已核验报告", k2: "单违法行程", k3: "单经乘客确认", k4: "超出上限的金额",
     th: ["日期", "区域", "车费", "平台抽成", "超出上限", "裁定"], lab_ill: "违法", lab_leg: "合法", lab_rej: "已拒绝", s3tamp: "有一份报告在签名后被改动：系统自动拒绝。",
-    s4t: "审计平台的计费公式 —— 每一单都查。", s4w: "平台把计费公式发布为一枚 TapeOut 电路。LawChip 让每一种可能的行程先经过公式、再经过法律。不是抽样：全部检查，就在你的浏览器里。",
+    s4t: "审计平台的计费公式：每一单都查", s4w: "平台把计费公式发布为一枚 TapeOut 电路。LawChip 让每一种可能的行程先经过公式、再经过法律。不是抽样：全部检查，就在你的浏览器里。",
     v1: "审计 RideCo v1", v2: "审计 RideCo v2", s4bad: "单行程违法", s4bads: "共 {n} 种可能的行程 · {ms} 毫秒完成", s4find: "傍晚的长途行程（超过 20 公里）含有隐藏的额外抽成。",
-    s4ex: "{km} 公里 · {z} · {slot} → 平台抽 {p}", s4ok: "每一单都合法", s4oks: "{n} 种可能的行程 · {ms} 毫秒完成 · 不是抽样", s4conf: "在 X Layer 上确认", s4confok: "✓ 已由 X Layer 处理器确认。", fict: "RideCo 是为本演示虚构的平台。",
-    s5t: "原理。", s5w: "四个要点，以及判定上面那一单的芯片。",
+    s4ex: "{km} 公里 · {z} · {slot} → 平台抽 {p}", s4ok: "每一单都合法", s4oks: "{n} 种可能的行程 · {ms} 毫秒完成 · 不是抽样", s4conf: "在 X Layer 上确认", s4confok: "已由 X Layer 处理器确认", fict: "RideCo 是为本演示虚构的平台。",
+    s5t: "原理", s5w: "四个要点，以及判定上面那一单的芯片。",
     p1: "法律变成芯片", p1p: "一份简短的规则文件变成存储在 X Layer 上的 2,017 个逻辑门。", p2: "每个版本都被封存", p2p: "新法令就是新版本。一单行程按其日期当时生效的规则判定。",
     p3: "任何人都能核对", p3p: "免费且私密：本页运行同一枚芯片，X Layer 可以确认。", p4: "每一单，而不是抽样", p4p: "一个公式在不到一秒内用全部 524,288 种可能的行程检验。",
     chip: "这是规则的 <b>2,017 个逻辑门</b>，按第 1 步那一单计算。亮起的门输出 1。同一枚芯片存在 X Layer 上：任何人都能运行，没有人能修改。", chipl: "电路 ID-2W-CUT 第 1 版",
     lawfile: "阅读规则文件（第 1 版）", limits: "如实说明：RideCo 是虚构的。规则数字来自对 Perpres 27/2026 和 KP 564/2022 的媒体报道，须以官方文本核实。芯片核对的是规则而不是数字：数字由当事人用签名担保。在 X Layer 上确认会把行程数字发送给一个 X Layer 节点。报告目前是签名文件，通过 TapeRelay 发送是下一步。在工厂合约封存之前，TapeOut 处理器是可升级的代理合约。",
-    s2go: "请乘客确认", flow: ["司机发送链接", "乘客签名", "司机签名"], on_pax: "在乘客的手机上", on_drv: "回到司机的手机上", copied_pax: "链接已复制 —— 这是乘客看到的画面", pax_p2: "核对你支付的车费，必要时修改，然后签名。", drv_p: "乘客已确认车费。你到手 {got}：加上你的签名即可完成报告。", signed_pax: "已签名 —— 司机收到确认", restart: "重新开始",
+    s2go: "请乘客确认", flow: ["司机发送链接", "乘客签名", "司机签名"], on_pax: "在乘客的手机上", on_drv: "回到司机的手机上", copied_pax: "链接已复制，这是乘客看到的画面", pax_p2: "核对你支付的车费，必要时修改，然后签名。", drv_p: "乘客已确认车费。你到手 {got}：加上你的签名即可完成报告。", signed_pax: "已签名，司机收到确认", restart: "重新开始",
     pax_t: "你的司机请你确认车费", pax_p: "核对你付的金额，必要时修改，然后签名。你会得到一个链接，发回给司机即可。", pax_fare: "你支付的车费", pax_total: "你的总付款", pax_sign: "确认并签名", pax_back: "把这个链接发回给司机", copy: "复制",
     drv_pax: "乘客已为这笔车费签名", drv_add: "以司机身份添加我的签名", drv_hint: "请先在第 1 步（试试你自己的数字）中核对“司机到手”，然后签名。",
     s3imp: "导入报告文件", mw_t: "带记忆的规则：一周收入对比最低工资", mw_p: "这类规则来自中国 2021 年对外卖骑手的要求：一周内的收入必须达到工作时长对应的最低工资。这枚电路在记忆（锁存器）中累计总额，并在一周结束时裁定。示例工资：每活跃分钟 Rp 520。", mw_b: "回放一周", mw_th: ["行程", "收入", "时长", "本周累计", "应得最低", ""], wk: "周结算", wk_ok: "≥ 最低工资", wk_bad: "低于最低工资",
@@ -109,9 +109,13 @@ async function confirmChain() {
   paint1();
 }
 
+const ICO = { check: '<path d="M20 6 9 17l-5-5"/>', x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', phone: '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', bike: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>' };
+const ico = (n, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+const mark = (ok) => ok ? ico("check", "ok") : ico("x", "bad");
 function logoSVG(s) { return `<svg width="${s}" height="${s}" viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="2" fill="#fff"/><g stroke="#fff" stroke-width="1.8"><path d="M10 2v4M16 2v4M22 2v4M10 26v4M16 26v4M22 26v4M2 10h4M2 16h4M2 22h4M26 10h4M26 16h4M26 22h4"/></g><text x="16" y="20.5" font-size="12" text-anchor="middle" fill="#602944" font-family="Songti SC,STSong,serif">律</text></svg>`; }
 function chap(i, title, why, body, last) {
-  return `<section class="chap" id="s${i}"><div class="chap-h"><div class="num">${i + 1}</div><div><h2>${title}</h2><p class="why">${why}</p></div></div>${body}${last ? "" : `<div class="next"><a href="#s${i + 1}">${t("next")} — ${L("steps")[i + 1]} ↓</a></div>`}</section>`;
+  return `<section class="chap" id="s${i}"><div class="chap-h"><div class="num">${i + 1}</div><div><h2>${title}</h2><p class="why">${why}</p></div></div>${body}${last ? "" : `<div class="next"><a href="#s${i + 1}">${t("next")}${LANG === "zh" ? "：" : ": "}${L("steps")[i + 1]} ↓</a></div>`}</section>`;
 }
 function page() {
   const steps = L("steps").map((s, i) => `<button class="step-dot" data-s="${i}"><b>${i + 1}</b>${s}</button>`).join("");
@@ -121,13 +125,13 @@ function page() {
   return `<header class="hero"><div class="topbar"><div class="logo">${logoSVG(28)} LawChip 律芯</div><div class="lang"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div></div>
     <div class="hero-in"><p class="eyebrow">${t("eyebrow")}</p><h1>${t("tagline")}</h1><p class="big">${t("hero")}</p><button class="cta" id="go">${t("start")} ↓</button></div></header>
   <nav class="steps"><div class="steps-in">${steps}</div></nav>
-  ${chap(0, t("s1t"), t("s1w"), `<div class="cols"><div id="rc"></div><div class="card" id="vd"></div></div>${own}`)}
+  ${chap(0, t("s1t"), t("s1w"), `<div class="cols"><div id="rc"></div><div class="card" id="vd"></div>${own}</div>`)}
   ${chap(1, t("s2t"), t("s2w"), `<div class="card" id="c2"></div>`)}
   ${chap(2, t("s3t"), t("s3w"), `<div id="c3"></div>`)}
   ${chap(3, t("s4t"), t("s4w"), `<div class="choice"><button class="btn ${S.proof.k === "rideco1" ? "" : "ghost"}" data-f="rideco1">${t("v1")}</button><button class="btn ${S.proof.k === "rideco2" ? "" : "ghost"}" data-f="rideco2">${t("v2")}</button></div><div class="meter"><i id="bar4"></i></div><div id="c4"></div><p class="note">${t("fict")}</p>`)}
   ${chap(4, t("s5t"), t("s5w"), `<div class="plates">${[1, 2, 3, 4].map((i) => `<div class="plate"><div class="no">${i}</div><b>${t("p" + i)}</b><p>${t("p" + i + "p")}</p></div>`).join("")}</div>
     <div class="chip"><canvas id="cv"></canvas><div><p>${t("chip")}</p><small>${t("chipl")}${ONLINE ? ` · X Layer processor #${CONFIG.processorNumber} · circuit #${CONFIG.ids.law}` : ""}</small></div></div>
-    <details class="own"><summary>${t("mw_t")}</summary><div class="card" style="margin-top:12px"><p class="say" style="margin:0 0 14px">${t("mw_p")}</p><button class="btn ghost" id="bmw">${t("mw_b")}</button><div id="mwt" style="overflow:auto;margin-top:12px">${S.mw}</div></div></details>
+    <details class="own"><summary>${t("mw_t")}</summary><div class="card" style="margin-top:12px"><p class="say" style="margin:0 0 16px">${t("mw_p")}</p><button class="btn ghost" id="bmw">${t("mw_b")}</button><div id="mwt" style="overflow:auto;margin-top:12px">${S.mw}</div></div></details>
     <details class="own"><summary>${t("lawfile")}</summary><pre class="law">${LAWD.lawText.replace(/</g, "&lt;")}</pre></details><p class="note">${t("limits")}</p>`, true)}
   <footer><span>${t("foot1")}</span><span>${ONLINE ? `X Layer · processor #${CONFIG.processorNumber} · RuleBook ${CONFIG.rulebook.slice(0, 10)}…` : ""}</span></footer>`;
 }
@@ -148,13 +152,13 @@ function paint1() {
   $("vd").innerHTML = `${bad ? `<div class="amount red">${rp(v.excess)}</div><div class="amount-cap">${t("over")}</div>` : `<div class="amount green">${t("legal")}</div><div class="amount-cap">${t("legal_cap", { p: pct(v.keptPct) })}</div>`}
     <p class="say">${t(bad ? "say_bad" : "say_ok", { p: pct(v.keptPct), a: rp(v.kept), b: rp(v.allowed) })}</p>
     <div class="bar"><div class="a" style="width:${drv}%">${t("drv", { p: pct(drv) })}</div><div class="b" style="width:${100 - drv}%">${t("cut", { p: pct(v.keptPct) })}</div><div class="cap"></div></div><div class="bar-lg">${t("capl")}</div>
-    <div class="checks"><div class="check"><i class="${v.out.r1_cut ? "ok" : "bad"}">${v.out.r1_cut ? "✓" : "✕"}</i><span>${t("c1")}</span></div><div class="check"><i class="${band ? "ok" : "bad"}">${band ? "✓" : "✕"}</i><span>${v.out.r4_zone ? t("c2", { z: L("zones")[tr.Z], km: (+tr.km).toFixed(1), lo: rp(v.lo), hi: rp(v.hi) }) : t("c2z")}</span></div></div>
+    <div class="checks"><div class="check">${mark(v.out.r1_cut)}<span>${t("c1")}</span></div><div class="check">${mark(band)}<span>${v.out.r4_zone ? t("c2", { z: L("zones")[tr.Z], km: (+tr.km).toFixed(1), lo: rp(v.lo), hi: rp(v.hi) }) : t("c2z")}</span></div></div>
     ${S.chain === "idle" ? `<div class="status" style="flex-wrap:wrap;gap:10px 14px"><button class="btn" id="bchain">${t("btn_chain")}</button><span class="small" style="color:var(--mute);flex:1;min-width:220px">${t("st_idle")}</span></div>` : `<div class="status"><span class="led ${st[0]}"></span><span>${st[1]}</span>${S.chain === "wait" ? "" : ` <a href="#" id="bchain2" class="small" style="margin-left:8px">${t("again")}</a>`}</div>`}`;
   if ($("bchain")) $("bchain").onclick = confirmChain;
   if ($("bchain2")) $("bchain2").onclick = (e) => { e.preventDefault(); confirmChain(); };
   paintChip();
 }
-function sigRow(icon, who, text, pub) { return `<div class="sig"><div class="who">${icon}</div><div><b>${who}</b> — ${text}<div class="k">key ${short(pub)}</div></div><span class="ok">✓ ${t("s2sig")}</span></div>`; }
+function sigRow(icon, who, text, pub) { return `<div class="sig"><div class="who">${ico(icon)}</div><div><b style="font-weight:500">${who}</b><div>${text}</div><div class="k">key ${short(pub)}</div></div><span class="ok">${ico("check")}${t("s2sig")}</span></div>`; }
 async function driverSign() {
   const v = verdict(S.trip); if (v.noRule || v.invalid) return;
   const dk = await myKey("driver");
@@ -162,15 +166,15 @@ async function driverSign() {
   S.sig = { report: { ...payload, driver: { pub: dk.pub, sig: await sign(dk, payload) } } }; S.mode = null; S.done.add(1); paint2(); paintDots();
 }
 const askLink = (tr) => location.origin + location.pathname + "#ask=" + b64u(new TextEncoder().encode(JSON.stringify({ date: tr.date, Z: tr.Z, km: tr.km, fare: tr.fare, total: tr.total })));
-function flowBar(n) { return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px">${L("flow").map((x, i) => `<span class="lab ${i < n ? "green" : i === n ? "red" : "grey"}" style="padding:4px 10px;border-radius:999px;${i === n ? "background:var(--plum);color:#fff" : ""}">${i < n ? "✓" : i + 1} · ${x}</span>`).join("")}</div>`; }
-function phone(label, body) { return `<div class="fade" style="border:2px solid var(--plum);border-radius:18px;padding:18px 20px;background:var(--card)"><div style="font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);margin-bottom:10px">📱 ${label}</div>${body}</div>`; }
+function flowBar(n) { return `<div class="flow">${L("flow").map((x, i) => `<span class="${i < n ? "done" : i === n ? "on" : ""}">${i < n ? ico("check") : i + 1 + "."} ${x}</span>`).join("")}</div>`; }
+function phone(label, body) { return `<div class="fade phone"><div class="phone-l">${ico("phone")}${label}</div>${body}</div>`; }
 function paint2() {
   const tr = S.trip, demo = !S.real;
   if (S.mode === "pax") {
-    $("c2").innerHTML = (demo ? flowBar(1) : "") + phone(t("on_pax"), `<h3 style="font:700 22px var(--serif);margin:0 0 6px">${t("pax_t")}</h3><p class="say" style="margin:0 0 10px">${t(demo ? "pax_p2" : "pax_p")}</p>
+    $("c2").innerHTML = (demo ? flowBar(1) : "") + phone(t("on_pax"), `<h3>${t("pax_t")}</h3><p class="say" style="margin:0 0 12px">${t(demo ? "pax_p2" : "pax_p")}</p>
       <div class="row2"><div class="field"><label>${t("pax_fare")}</label><input id="p_fare" type="number" step="100" value="${tr.fare}"></div><div class="field"><label>${t("pax_total")}</label><input id="p_total" type="number" step="100" value="${tr.total}"></div></div>
       <p class="small" style="color:var(--mute);margin:0 0 12px">${tr.date} · ${L("zlong")[tr.Z]} · ${(+tr.km).toFixed(1)} km</p><button class="btn" id="p_sign">${t("pax_sign")}</button>
-      ${S.paxLink ? `<div class="fade" style="margin-top:18px"><b>${t("pax_back")}</b><div class="receipt" style="margin:8px 0;word-break:break-all">${S.paxLink}</div><button class="btn ghost" id="p_copy">${t("copy")}</button></div>` : ""}`);
+      ${S.paxLink ? `<div class="fade" style="margin-top:20px"><b style="font-weight:500">${t("pax_back")}</b><div class="receipt" style="margin:8px 0;word-break:break-all">${S.paxLink}</div><button class="btn ghost" id="p_copy">${t("copy")}</button></div>` : ""}`);
     $("p_sign").onclick = async () => {
       S.trip.fare = +$("p_fare").value; S.trip.total = +$("p_total").value;
       const pk = await myKey("passenger"), u = units(S.trip), pt = { date: S.trip.date, Z: u.Z, D: u.D, T: u.T, P: u.P };
@@ -184,7 +188,7 @@ function paint2() {
     return;
   }
   if (S.mode === "drv" && S.paxPart && !S.sig) {
-    $("c2").innerHTML = flowBar(2) + phone(t("on_drv"), `${sigRow("🧑", t("s2pax"), t("drv_pax") + " · " + rp(S.paxPart.trip.T * 100), S.paxPart.pub)}<p class="say" style="margin:14px 0">${t("drv_p", { got: rp(tr.got) })}</p><button class="btn" id="b2s">${t("drv_add")}</button>`);
+    $("c2").innerHTML = flowBar(2) + phone(t("on_drv"), `${sigRow("user", t("s2pax"), t("drv_pax") + " · " + rp(S.paxPart.trip.T * 100), S.paxPart.pub)}<p class="say" style="margin:16px 0">${t("drv_p", { got: rp(tr.got) })}</p><button class="btn" id="b2s">${t("drv_add")}</button>`);
     $("b2s").onclick = driverSign; return;
   }
   if (!S.sig) {
@@ -193,8 +197,8 @@ function paint2() {
     return;
   }
   const r = S.sig.report;
-  $("c2").innerHTML = flowBar(3) + `<div class="fade">${r.pax ? sigRow("🧑", t("s2pax"), t("s2p1", { date: tr.date, z: L("zones")[tr.Z], km: (+tr.km).toFixed(1), fare: rp(r.pax.trip.T * 100) }), r.pax.pub) : ""}${sigRow("🏍️", t("s2drv"), t("s2p2", { got: rp(tr.got) }), r.driver.pub)}
-    <p class="say" style="margin-top:14px">${t("s2rep")}</p><div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn ghost" id="b2d">${t("s2dl")}</button><button class="btn ghost" id="b2r">${t("restart")}</button></div></div>`;
+  $("c2").innerHTML = flowBar(3) + `<div class="fade">${r.pax ? sigRow("user", t("s2pax"), t("s2p1", { date: tr.date, z: L("zones")[tr.Z], km: (+tr.km).toFixed(1), fare: rp(r.pax.trip.T * 100) }), r.pax.pub) : ""}${sigRow("bike", t("s2drv"), t("s2p2", { got: rp(tr.got) }), r.driver.pub)}
+    <p class="say" style="margin-top:16px">${t("s2rep")}</p><div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn ghost" id="b2d">${t("s2dl")}</button><button class="btn ghost" id="b2r">${t("restart")}</button></div></div>`;
   $("b2d").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S.sig.report)], { type: "application/json" })); a.download = `lawchip-report-${tr.date}.json`; a.click(); };
   $("b2r").onclick = () => { S.sig = null; S.paxPart = null; S.mode = null; paint2(); };
 }
@@ -236,10 +240,11 @@ const WORKER_SRC = [parseNetlist, evalLanes, prove].map((f) => f.toString()).joi
   `\nonmessage=(e)=>{const d=e.data;const law=parseNetlist(d.law.netlist,d.law.nIn,d.law.nOut),f=parseNetlist(d.f.netlist,d.f.nIn,d.f.nOut);const t0=performance.now();const r=prove(law,f,{validZonesOnly:true,maxExamples:3,onProgress:(p)=>postMessage({p})});postMessage({done:r,ms:Math.round(performance.now()-t0)});};`;
 function audit(k) {
   document.querySelectorAll("[data-f]").forEach((b) => b.classList.toggle("ghost", b.dataset.f !== k));
+  $("bar4").parentNode.classList.add("on");
   const w = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" })));
   w.onmessage = (e) => {
     if (e.data.p !== undefined) { $("bar4").style.width = e.data.p * 100 + "%"; return; }
-    $("bar4").style.width = "100%"; w.terminate(); S.proof = { k, ...e.data }; S.done.add(3); paint4(); paintDots();
+    $("bar4").parentNode.classList.remove("on"); w.terminate(); S.proof = { k, ...e.data }; S.done.add(3); paint4(); paintDots();
   };
   w.postMessage({ law: DATA.law, f: DATA[k] });
 }
@@ -247,15 +252,18 @@ function paint4() {
   const p = S.proof; if (!p.done) { $("c4").innerHTML = ""; return; }
   const r = p.done, n = nf(r.valid);
   if (!r.violations) { $("c4").innerHTML = `<div class="card fade"><div class="amount green">${t("s4ok")}</div><p class="say">${t("s4oks", { n, ms: p.ms })}</p></div>`; return; }
+  let worst = 0;
   const ex = r.examples.map((x) => { const u = unpackFields(DATA.rideco1.layout.inputs, bitsOf(x, 19)), o = unpackFields(DATA[p.k].layout.outputs, step(NL[p.k], bitsOf(x, 19)).out);
-    return `<div class="check"><i class="bad">✕</i><span>${t("s4ex", { km: (u.D / 10).toFixed(1), z: L("zones")[u.Z], slot: L("slots")[u.H], p: pct(((o.T - o.G) / o.T) * 100) })}</span></div>`; }).join("");
+    worst = Math.max(worst, ((o.T - o.G) / o.T) * 100);
+    return `<div class="check">${mark(false)}<span>${t("s4ex", { km: (u.D / 10).toFixed(1), z: L("zones")[u.Z], slot: L("slots")[u.H], p: pct(((o.T - o.G) / o.T) * 100) })}</span></div>`; }).join("");
   $("c4").innerHTML = `<div class="card fade"><div class="amount red">${nf(r.violations)}</div><div class="amount-cap">${t("s4bad")}</div><p class="say">${t("s4bads", { n, ms: p.ms })}</p>
-    <p class="say"><b style="white-space:normal">${t("s4find")}</b></p><div class="checks">${ex}</div>${ONLINE && CONFIG.ids?.[p.k] ? `<div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn ghost" id="b4c">${t("s4conf")}</button><span id="b4o" class="small"></span></div>` : ""}</div>`;
+    <p class="say"><b style="white-space:normal;font-weight:500">${t("s4find")}</b></p><div class="checks">${ex}</div>
+    <div class="bar"><div class="a" style="width:${100 - worst}%">${t("drv", { p: pct(100 - worst) })}</div><div class="b" style="width:${worst}%">${t("cut", { p: pct(worst) })}</div><div class="cap"></div></div><div class="bar-lg">${t("capl")}</div>${ONLINE && CONFIG.ids?.[p.k] ? `<div style="margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn ghost" id="b4c">${t("s4conf")}</button><span id="b4o" class="small"></span></div>` : ""}</div>`;
   if ($("b4c")) $("b4c").onclick = async () => {
     const x = r.examples[0], fb = bitsOf(x, 19), u = unpackFields(DATA.rideco1.layout.inputs, fb); $("b4o").textContent = "…";
     try {
       const fo = await evalOnChain(CONFIG.ids[p.k], fb, 42), lo = await evalOnChain(CONFIG.ids.law, fo.concat(bitsOf(u.D, 9), bitsOf(u.Z, 2)), 5), lf = step(NL[p.k], fb).out;
-      $("b4o").innerHTML = fo.every((b, i) => b === lf[i]) && lo[0] === 0 ? `<span style="color:var(--green);font-weight:700">${t("s4confok")}</span>` : `<span style="color:var(--red)">${t("st_bad")}</span>`;
+      $("b4o").innerHTML = fo.every((b, i) => b === lf[i]) && lo[0] === 0 ? `<span style="color:var(--green);display:inline-flex;gap:4px;align-items:center">${ico("check")}${t("s4confok")}</span>` : `<span style="color:var(--red)">${t("st_bad")}</span>`;
     } catch (e) { $("b4o").textContent = e.message; }
   };
 }
