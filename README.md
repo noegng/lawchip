@@ -4,6 +4,8 @@
 
 **In Indonesia, a ride-hailing app may keep at most 8 % of a motorbike fare. Drivers say apps still take 20 %. LawChip turns that rule into a TapeOut circuit on X Layer, so anyone can check it: one trip at a time, or every trip a platform could ever charge.**
 
+**Try it now:** [noegng.github.io/lawchip](https://noegng.github.io/lawchip/web/dist/offline/) (runs in your browser, no wallet; the on-chain version with *Confirm on X Layer* goes live on X Layer mainnet on 5–6 Dec).
+
 Built for **X Layer TapeOut Accelerate** (Nov–Dec 2026). Interface in English and 中文. Demo data only: the platform "RideCo" is fictional. Not legal advice.
 
 ---
