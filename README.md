@@ -9,9 +9,31 @@ Built for **X Layer TapeOut Accelerate** (Nov–Dec 2026). Interface in English 
 ---
 
 ## The problem in 30 seconds
-- **The rule exists.** Presidential Regulation 27/2026 caps the app's cut at **8 %** of a two-wheel fare from **1 July 2026**. Fares must also stay inside the per-km band of each zone (decree KP 564/2022).
-- **Nobody can check it.** In July 2026 a drivers' union said the real cut was **still above 20 %**. A driver only has a receipt, and the platform's pay formula is a black box.
+- **The rule exists.** Presidential Regulation 27/2026 caps the app's cut at **8 %** of a two-wheel fare from **1 July 2026** ([MetroTV](https://www.metrotvnews.com/read/bw6CA6Z1-perpres-ojol-terbit-biaya-platform-maksimal-8), [Hukumonline](https://www.hukumonline.com/berita/a/aturan-potongan-komisi-8-persen-untuk-ojol--gojek-dan-grab-bakal-berlakukan-1-juli-2026-lt6a3b7b353ff0e/?page=all)). Fares must also stay inside the per-km band of each zone (decree KP 564/2022).
+- **Nobody can check it.** In July 2026 a drivers' union said the real cut was **still above 20 %**, and the minister said he would check the platforms ([detik](https://finance.detik.com/berita-ekonomi-bisnis/d-8565706/potongan-ojol-masih-20-menteri-umkm-akan-cek-aplikator)). Drivers' associations are pressing the apps to respect the 8 % ([detik](https://oto.detik.com/berita/d-8483934/asosiasi-ojol-desak-gojek-grab-patuhi-aturan-komisi-8)). A driver only has a receipt, and the platform's pay formula is a black box.
+- **What it costs a driver.** At 20 % instead of 8 %, a driver loses 12 % of every fare: **Rp 3,840 on a Rp 32,000 Jakarta trip**, every trip, with no way to prove it.
 - **It is not only Indonesia.** India (Karnataka, 2025), China (rules for delivery riders' pay and algorithms), Singapore, Malaysia and the EU (Directive 2024/2831) are all moving toward pay rules that workers can see and check.
+
+## Who it is for, and who pays
+| Who | What they get | Price |
+|---|---|---|
+| **Motorbike-taxi (ojol) drivers** in Indonesia | check one trip in seconds, in the browser, with no wallet and no crypto | free |
+| **Drivers' associations** | reports signed by the passenger and the driver, re-checked automatically, with the total taken above the law: evidence for a complaint | dashboard (planned) |
+| **Regulators** | check the cap without asking for a platform's internal data | dashboard (planned) |
+| **Platforms acting in good faith** | publish their pay formula as a circuit and show it is legal on every possible trip, cheaper than an audit | paid compliance badge (planned) |
+
+We reach drivers through their associations: one association speaks for thousands of drivers. Indonesia comes first because the law is new and contested; the same chip takes other jurisdictions as new rule files.
+
+## Early feedback
+> Collected during the hackathon (3–7 Dec 2026). Only real, attributable feedback goes here; empty slots stay empty.
+
+| Who (role, place) | What they tried | What they said | Date |
+|---|---|---|---|
+| _slot: a driver or a drivers' association, Indonesia_ | | | |
+| _slot: a platform-work researcher_ | | | |
+| _slot: a TapeOut community member_ | | | |
+
+Building in public: _links to the X posts will be listed here._
 
 ## The demo: 5 steps, 1 minute
 The site is one page that you scroll through. Each step has one button.
@@ -23,6 +45,15 @@ The site is one page that you scroll through. Each step has one button.
 | 3 | **The association sees every case** | It receives 24 reports from members and re-checks both signatures and each verdict with the same chip. It adds up how much was taken above the law. **A report changed after signing is rejected.** Real report files can be imported. |
 | 4 | **Audit the platform's formula** | The platform's pay formula is a circuit too. LawChip runs **all 524,288 possible trips** through *formula → law* in the browser, in about 0.2 s. **RideCo v1: 59,712 illegal trips** (a hidden extra cut on long evening trips), confirmed on X Layer. **RideCo v2: legal on every trip.** |
 | 5 | **How it works** | The 2,017 gates of the law chip, lit up for the trip in step 1. Also the rule file and a **rule with memory**: a week's earnings against the minimum wage, kept in latches and replayed step by step. |
+
+## For the judges: criteria at a glance
+| Criterion | Where to look | Evidence |
+|---|---|---|
+| User value and commercial potential | [Who it is for, and who pays](#who-it-is-for-and-who-pays), [Early feedback](#early-feedback) | a sourced local need (Perpres 27/2026, drivers report 20 %); four user groups; revenue from platforms and associations, free for drivers |
+| Innovation (circuit design, product, new uses of TapeOut) | [Why a TapeOut circuit](#why-a-tapeout-circuit-and-not-a-web-form-or-a-solidity-contract), [How a law becomes a circuit](#how-a-law-becomes-a-circuit) | a law as a versioned circuit; a platform formula proven legal on **all 524,288 trips**; a rule with memory in latches |
+| Ecosystem integration | [What is on chain](#what-is-on-chain) | our own processor via the factory, 4 circuits, `RuleBook`, DeWEB + TapeKit (the site lives in the law circuit's container) |
+| Maturity and UX | [The demo](#the-demo-5-steps-1-minute), [Verified](#verified) | one page, one button per step, English and 中文, no wallet needed; full deployment rehearsed on an X Layer fork |
+| Video (≤ 3 min) | _link added after recording_ | problem, demo, users and business model, use of TapeOut |
 
 ## Why a TapeOut circuit, and not a web form or a Solidity contract
 - **A law is a frozen, versioned object.** Each version of the rule is a circuit NFT. `RuleBook` is append-only and returns the version **in force on the trip's date**. A new decree is a new version; old trips keep their old rule.
