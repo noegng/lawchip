@@ -35,7 +35,7 @@ We reach drivers through their associations: one association speaks for thousand
 | _slot: a platform-work researcher_ | | | |
 | _slot: a TapeOut community member_ | | | |
 
-Building in public: _links to the X posts will be listed here._
+Building in public on X: [@lawchiptape](https://x.com/lawchiptape). _Links to the posts will be listed here._
 
 ## The demo: 5 steps, 1 minute
 The site is one page that you scroll through. Each step has one button.
