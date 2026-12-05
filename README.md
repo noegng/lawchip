@@ -4,7 +4,7 @@
 
 **In Indonesia, a ride-hailing app may keep at most 8 % of a motorbike fare. Drivers say apps still take 20 %. LawChip turns that rule into a TapeOut circuit on X Layer, so anyone can check it: one trip at a time, or every trip a platform could ever charge.**
 
-**Try it now:** [noegng.github.io/lawchip](https://noegng.github.io/lawchip/web/dist/offline/) (runs in your browser, no wallet; the on-chain version with *Confirm on X Layer* goes live on X Layer mainnet on 5–6 Dec).
+**Live on X Layer mainnet:** [1-2-489.tapekit.org](https://1-2-489.tapekit.org/) (the page is served from the law circuit's own DeWEB container; *Confirm on X Layer* asks the real processor). Offline copy: [noegng.github.io/lawchip](https://noegng.github.io/lawchip/web/dist/offline/).
 
 Built for **X Layer TapeOut Accelerate** (Nov–Dec 2026). Interface in English and 中文. Demo data only: the platform "RideCo" is fictional. Not legal advice.
 
@@ -106,7 +106,7 @@ Run everything: `scripts/test.sh`.
 | Network | Status |
 |---|---|
 | X Layer fork (local) | full deployment rehearsed: processor, 4 circuits, RuleBook, rule v1, 2 formulas, DeWEB site |
-| X Layer mainnet | **to be deployed.** Cost plan read on chain: about 0.088 OKB (0.08 of it for the DeWEB container) + 0.12 BEM. Addresses and the live link will be listed here. |
+| X Layer mainnet (5 Dec 2026) | **live.** Site [`1.2.489.tape`](https://1-2-489.tapekit.org/) · processor **#489** [`0xc29d…b2a8`](https://www.oklink.com/x-layer/address/0xc29d42b1fc443491ab4f8c7006c8552ac767b2a8) · circuits **#1** law `ID-2W-CUT` v1, **#2** RideCo v1, **#3** RideCo v2, **#4** minimum wage · RuleBook [`0xb3c4…a6`](https://www.oklink.com/x-layer/address/0xb3c4f1e614f54bee691b969a0ac9682f33c184a6) (rule v1 + 2 declared formulas) · DeWEB container [`0xA3CD…38dA`](https://www.oklink.com/x-layer/address/0xA3CDED1Bc0C225aaCe21842274eF0523D59E38dA) (page 222,785 B, SHA-256 `f5f5a9a9…2466`, 10 chunks). 107 on-chain evaluations equal the Python reference. Real cost: about 0.087 OKB + 0.12 BEM. Full record: `deployments/mainnet.json`. |
 
 ## Honest limits
 - **The chip checks the rule, not the numbers.** People vouch for the numbers with their signatures; that is why the passenger's signature matters.
