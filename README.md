@@ -8,6 +8,8 @@ Drivers’ associations are our first users. A member can check a statement loca
 
 **Watch the 2-minute demo:** [youtu.be/cHrSEXBzA18](https://youtu.be/cHrSEXBzA18)
 
+**Building in public** on [@lawchiptape](https://x.com/lawchiptape): [auditing every input of a pay formula](https://x.com/LawChipTape/status/2129575470291472389) · [the 8% rule as 2,017 logic gates](https://x.com/LawChipTape/status/2129575622104248431)
+
 ## One-minute walkthrough
 
 1. Check the Rp3,840 difference. The calculation stays local until you request a read-only comparison with the X Layer processor, which receives the trip numbers.
