@@ -1,0 +1,99 @@
+{
+ "network": "mainnet",
+ "nameLive": true,
+ "circuitId": 1,
+ "processor": "0xc29d42b1fc443491ab4f8c7006c8552ac767b2a8",
+ "container": "0xA3CDED1Bc0C225aaCe21842274eF0523D59E38dA",
+ "bytes": 222785,
+ "sha256": "f5f5a9a9e0b4bd10a47cd0693402d5b38d69fe96d7ab32cf113f3a7377782466",
+ "chunks": 10,
+ "name": "1.2.489.tape",
+ "url": "https://1-2-489.tapekit.org/",
+ "ledger": [
+  {
+   "tx": "open container",
+   "hash": "0x2d8f7ed4d5a9ffaa53512e751277ae30a78b07f4bca122797b7b6b82850ed31e",
+   "value_wei": 80000000000000000,
+   "gas": 167256,
+   "okb_at_mainnet_gas_price": 0.08000334512016727
+  },
+  {
+   "tx": "putFile index.html (chunk 0, 24000 B)",
+   "hash": "0xc8ce6f0743ac5d78787db7fb16a94770bb681a29b3de1b926091d30ef2bf4e7e",
+   "value_wei": 0,
+   "gas": 5508972,
+   "okb_at_mainnet_gas_price": 0.000110179445508972
+  },
+  {
+   "tx": "appendChunk 1 (24000 B)",
+   "hash": "0x925ab76dc9e28f4b06b7cf37ec2a60bfd57385e108788edf3dbb387ac5354d5d",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 2 (24000 B)",
+   "hash": "0x0f97873624d73be40ce3b7094a6c3905d1975fe602080c6b1d7bfb19be1a957e",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 3 (24000 B)",
+   "hash": "0x05ffbbdfd6dd9f10dfd936861aec9e31d0563e8fe9679261ef7d997c057a0ca1",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 4 (24000 B)",
+   "hash": "0x77f46631cafb89f7aa3bf041a945262a973a5a86baaf1bc5e5c26fa522a7f8a9",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 5 (24000 B)",
+   "hash": "0x96ab2d301e606e66d2bc030df3916bd37277439af5b21027e842066aa9698fa3",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 6 (24000 B)",
+   "hash": "0x43c5f06663d899ec18ab408ecbe38c87d9b394e5e3b5ccd669c976640b0de50f",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 7 (24000 B)",
+   "hash": "0x70d0a964d1664d0d8df765f9ba816146634f1d494ef0c420b9830747097899c4",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 8 (24000 B)",
+   "hash": "0xf1a096ed98f6ca0cd316fe5bf22fdb74ab9d0a7674d04d325ee98d613c3c685c",
+   "value_wei": 0,
+   "gas": 5366471,
+   "okb_at_mainnet_gas_price": 0.000107329425366471
+  },
+  {
+   "tx": "appendChunk 9 (6785 B)",
+   "hash": "0x7c26bc7dccd498bdb496cb8561e093e3deaff63cd3397afa4f125ae645542b84",
+   "value_wei": 0,
+   "gas": 1634313,
+   "okb_at_mainnet_gas_price": 3.2686261634313e-05
+  },
+  {
+   "tx": "bind 1.2.489.tape (120 months)",
+   "hash": "0x05019c31494fa856752f27509c87213a35365957d0c5b93dffa949867ae2da80",
+   "value_wei": 0,
+   "gas": 185482,
+   "okb_at_mainnet_gas_price": 3.709640185482e-06
+  }
+ ],
+ "total_okb_at_mainnet_gas_price": 0.08100855587042781
+}

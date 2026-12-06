@@ -56,7 +56,7 @@ export function unpackFields(layout, bits) {
 // Exhaustive proof of LAW(formula(x)) for every x of the formula input space.
 // formula: inputs D[9] Z[2] ... (n bits) -> outputs T[14] P[14] G[14]; law: T P G D Z -> ok, ...
 // Returns { total, checked, violations, byZone, examples: [x...] }.
-export function prove(lawNl, formulaNl, { onProgress, maxExamples = 20, validZonesOnly = false } = {}) {
+export function prove(lawNl, formulaNl, { onProgress, maxExamples = 20, validZonesOnly = false, outputIndex = 0 } = {}) {
   const n = formulaNl.nIn, total = 2 ** n, batches = total / 32;
   const fIn = new Uint32Array(n), lawIn = new Uint32Array(lawNl.nIn);
   const fS = new Uint32Array(2 + formulaNl.nIn + formulaNl.gates), lS = new Uint32Array(2 + lawNl.nIn + lawNl.gates);
@@ -67,7 +67,7 @@ export function prove(lawNl, formulaNl, { onProgress, maxExamples = 20, validZon
     const f = evalLanes(formulaNl, fIn, fS); // 42 outputs: T P G
     lawIn.set(f.subarray(0, 42), 0);
     lawIn.set(fIn.subarray(0, 11), 42); // D[9] Z[2]
-    const ok = evalLanes(lawNl, lawIn, lS)[0] >>> 0;
+    const ok = evalLanes(lawNl, lawIn, lS)[outputIndex] >>> 0;
     let bad = (~ok) >>> 0;
     if (validZonesOnly) bad = (bad & (fIn[9] | fIn[10])) >>> 0; // Z = inputs 9,10; zone 0 = invalid input
     while (bad) {

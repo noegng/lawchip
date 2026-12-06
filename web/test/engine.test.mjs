@@ -42,3 +42,12 @@ assert.equal(p2.violations, 131072); // zone 0 (invalid) is always rejected: 2^1
 const q1 = prove(law, r1, { validZonesOnly: true }), q2 = prove(law, r2, { validZonesOnly: true });
 assert.equal(q1.violations, 59712); assert.equal(q2.violations, 0); assert.equal(q1.valid, 393216);
 console.log(JSON.stringify({ ok: true, v1valid, v2valid, ms_v1: Math.round(t1), ms_v2: Math.round(t2) }));
+
+const shortRide = step(law, packFields(C.law.layout.inputs, { T: 110, G: 102, P: 110, Z: 2, D: 40 })).out;
+assert.equal(shortRide[1], 1); // public commission screen
+assert.equal(shortRide[2], 0); // historical floor must never trigger that screen
+for (const [formula, count] of [[r1, 59712], [r2, 0]]) {
+  const result = prove(law, formula, { validZonesOnly: true, outputIndex: 1 });
+  assert.equal(result.valid, 393216);
+  assert.equal(result.violations, count);
+}
