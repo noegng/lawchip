@@ -6,6 +6,8 @@ Drivers’ associations are our first users. A member can check a statement loca
 
 **Try it live:** [1-2-489.tapekit.org](https://1-2-489.tapekit.org/), served from the law circuit’s DeWEB container on X Layer. English, Bahasa Indonesia and Chinese are available. Mirror without the X Layer button: [GitHub Pages](https://noegng.github.io/lawchip/web/dist/offline/).
 
+**Watch the 2-minute demo:** [youtu.be/cHrSEXBzA18](https://youtu.be/cHrSEXBzA18)
+
 ## One-minute walkthrough
 
 1. Check the Rp3,840 difference. The calculation stays local until you request a read-only comparison with the X Layer processor, which receives the trip numbers.
