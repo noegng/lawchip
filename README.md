@@ -4,7 +4,7 @@ A Jakarta motorbike fare is Rp32,000. The driver reports receiving Rp25,600. The
 
 Drivers’ associations are our first users. A member can check a statement locally and request the passenger’s signature on the fare. An association imports signed reports and sees separate amounts for corroborated fares and driver-only declarations. Signatures establish control of keys. Identity, payment and the classification of fees require independent evidence.
 
-**Try the revised build** by downloading [the self-contained HTML](web/dist/mainnet/index.html) and opening it in a current browser, or serve its directory locally. English, Bahasa Indonesia and Chinese are available. [The December 5 DeWEB release](https://1-2-489.tapekit.org/) currently uses the earlier interface.
+**Try it live:** [1-2-489.tapekit.org](https://1-2-489.tapekit.org/), served from the law circuit’s DeWEB container on X Layer. English, Bahasa Indonesia and Chinese are available. Mirror without the X Layer button: [GitHub Pages](https://noegng.github.io/lawchip/web/dist/offline/).
 
 ## One-minute walkthrough
 
