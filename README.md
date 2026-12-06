@@ -8,7 +8,7 @@ Drivers’ associations are our first users. A member can check a statement loca
 
 **Watch the 2-minute demo:** [youtu.be/cHrSEXBzA18](https://youtu.be/cHrSEXBzA18)
 
-**Building in public** on [@lawchiptape](https://x.com/lawchiptape): [auditing every input of a pay formula](https://x.com/LawChipTape/status/2129575470291472389) · [the 8% rule as 2,017 logic gates](https://x.com/LawChipTape/status/2129575622104248431)
+**Building in public** on [@lawchiptape](https://x.com/lawchiptape): [auditing every input of a pay formula](https://x.com/LawChipTape/status/2129575470291472389) · [the 8% rule as 2,017 logic gates](https://x.com/LawChipTape/status/2129575622104248431) · [the 2-minute demo video](https://x.com/LawChipTape/status/2129642913512481077)
 
 ## One-minute walkthrough
 
